@@ -1,0 +1,169 @@
+import { ArrowLeft, ArrowRight, BookOpen, FileCode2, Network } from "lucide-react";
+import { Link, useParams } from "react-router-dom";
+import { SystemArchitectureDiagram } from "../books/livewallpaper/diagrams/ArchitectureMap";
+import { findBook } from "../content/books";
+
+export function BookOverviewPage() {
+    const { bookSlug } = useParams<{ bookSlug: string }>();
+    const book = bookSlug ? findBook(bookSlug) : undefined;
+
+    if (!book || book.status !== "published") {
+        return (
+            <div className="mx-auto max-w-2xl px-4 py-20 text-center">
+                <div className="rounded-2xl border border-slate-200 bg-white p-8 dark:border-slate-800 dark:bg-slate-900">
+                    <h1 className="text-xl font-bold text-slate-900 dark:text-slate-100">
+                        Book が見つかりませんでした
+                    </h1>
+                    <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+                        指定された解説 Book はまだ公開されていないか、URL が誤っています。
+                    </p>
+                    <Link
+                        to="/"
+                        className="mt-6 inline-flex items-center gap-1.5 rounded-lg bg-indigo-500 px-4 py-2 text-xs font-bold text-white hover:bg-indigo-600"
+                    >
+                        <ArrowLeft className="h-3.5 w-3.5" />
+                        Book 一覧に戻る
+                    </Link>
+                </div>
+            </div>
+        );
+    }
+
+    const totalDiagrams = book.chapters.reduce((sum, c) => sum + c.diagramCount, 0);
+    const firstChapter = book.chapters[0];
+
+    return (
+        <div className="pb-20">
+            {/* Cover Hero */}
+            <section className="border-b border-slate-200/80 bg-white dark:border-slate-800 dark:bg-slate-900/70">
+                <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-12">
+                    <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
+                        <div className="min-w-0 flex-1">
+                            <div className="flex flex-wrap items-center gap-2 text-xs">
+                                <span className="text-3xl" aria-hidden="true">
+                                    {book.emoji}
+                                </span>
+                                {book.targetVersion && (
+                                    <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 font-bold text-indigo-700 ring-1 ring-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:ring-indigo-800">
+                                        対象 {book.targetVersion}
+                                    </span>
+                                )}
+                                <span className="rounded-full bg-slate-100 px-2.5 py-0.5 font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                                    全 {book.chapters.length} 章 / 図解 {totalDiagrams} 枚
+                                </span>
+                                {book.repoUrl && (
+                                    <a
+                                        href={book.repoUrl}
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        className="font-medium text-indigo-600 underline-offset-2 hover:underline dark:text-indigo-400"
+                                    >
+                                        GitHub リポジトリ ↗
+                                    </a>
+                                )}
+                            </div>
+
+                            <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-50">
+                                {book.title}
+                            </h1>
+                            <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-400">
+                                {book.subtitle}
+                            </p>
+
+                            <div className="mt-4 flex flex-wrap gap-1.5">
+                                {book.tags.map((tag) => (
+                                    <span
+                                        key={tag}
+                                        className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300"
+                                    >
+                                        {tag}
+                                    </span>
+                                ))}
+                            </div>
+                        </div>
+
+                        {firstChapter && (
+                            <div className="shrink-0">
+                                <Link
+                                    to={`/books/${book.slug}/${firstChapter.slug}`}
+                                    className="inline-flex items-center gap-2 rounded-xl bg-indigo-500 px-5 py-3 text-sm font-bold text-white shadow-xs transition-colors hover:bg-indigo-600"
+                                >
+                                    <BookOpen className="h-4 w-4" />
+                                    <span>第0章から読み始める</span>
+                                    <ArrowRight className="h-4 w-4" />
+                                </Link>
+                            </div>
+                        )}
+                    </div>
+                </div>
+            </section>
+
+            <main className="mx-auto mt-8 max-w-5xl px-4 sm:px-6">
+                {/* GitDiagram-style Interactive Overview Map */}
+                <section aria-labelledby="overview-map-heading">
+                    <div className="mb-2 flex items-center gap-2">
+                        <Network className="h-4 w-4 text-indigo-500" />
+                        <h2
+                            id="overview-map-heading"
+                            className="text-lg font-extrabold text-slate-900 dark:text-slate-100"
+                        >
+                            全体アーキテクチャマップ（箱をクリックで該当章へ）
+                        </h2>
+                    </div>
+                    <p className="mb-4 text-xs text-slate-600 dark:text-slate-400">
+                        まずは全体がどんな部品で組み立てられているかを一目で掴み、気になる箱をクリックして詳しい仕組みへ進めます。
+                    </p>
+                    {book.slug === "livewallpaper" && <SystemArchitectureDiagram />}
+                </section>
+
+                {/* Chapters Index */}
+                <section className="mt-10" aria-labelledby="chapters-heading">
+                    <h2
+                        id="chapters-heading"
+                        className="mb-4 text-lg font-extrabold text-slate-900 dark:text-slate-100"
+                    >
+                        チャプター一覧（全 {book.chapters.length} 章）
+                    </h2>
+
+                    <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                        {book.chapters.map((chapter) => (
+                            <Link
+                                key={chapter.slug}
+                                to={`/books/${book.slug}/${chapter.slug}`}
+                                className="group flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs transition-all hover:border-indigo-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-indigo-700"
+                            >
+                                <div>
+                                    <div className="flex items-center justify-between gap-2 text-xs">
+                                        <span className="rounded bg-indigo-50 px-2 py-0.5 font-mono font-bold text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">
+                                            {chapter.number}
+                                        </span>
+                                        <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                                            図解 {chapter.diagramCount} 枚
+                                        </span>
+                                    </div>
+                                    <h3 className="mt-2.5 text-base font-bold leading-snug text-slate-900 transition-colors group-hover:text-indigo-600 dark:text-slate-100 dark:group-hover:text-indigo-400">
+                                        {chapter.title}
+                                    </h3>
+                                    <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                                        {chapter.summary}
+                                    </p>
+                                </div>
+
+                                <div className="mt-4 flex items-center justify-between gap-2 border-t border-slate-100 pt-3 dark:border-slate-800">
+                                    <div className="flex flex-wrap items-center gap-1 text-[10.5px] text-slate-500 dark:text-slate-400">
+                                        <FileCode2 className="h-3 w-3 shrink-0 text-slate-400" />
+                                        <span className="font-mono">{chapter.files.slice(0, 2).join(", ")}</span>
+                                    </div>
+                                    <span className="inline-flex shrink-0 items-center gap-1 text-xs font-bold text-indigo-600 dark:text-indigo-400">
+                                        読む
+                                        <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                                    </span>
+                                </div>
+                            </Link>
+                        ))}
+                    </div>
+                </section>
+            </main>
+        </div>
+    );
+}

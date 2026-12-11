@@ -1,0 +1,16 @@
+{
+    "hooks": {
+        "PostToolUse": [
+            {
+                "matcher": "Write|Edit",
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "jq -r '.tool_response.filePath // .tool_input.file_path' | { read -r f; case \"$f\" in *.ts|*.tsx|*.js|*.jsx|*.css|*.json) cd \"$CLAUDE_PROJECT_DIR\" && bunx oxfmt \"$f\" && case \"$f\" in *.css|*.json) ;; *) bunx oxlint --fix \"$f\" ;; esac ;; esac; } >/dev/null 2>&1 || true",
+                        "statusMessage": "Formatting with oxfmt"
+                    }
+                ]
+            }
+        ]
+    }
+}
