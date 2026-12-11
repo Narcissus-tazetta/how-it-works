@@ -39,6 +39,15 @@
                     if (stored === "dark" || (stored !== "light" && prefersDark)) {
                         document.documentElement.classList.add("dark");
                     }
+                    const storedLocale = localStorage.getItem("how-it-works:locale");
+                    const primaryLang = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+                    const resolvedLocale =
+                        storedLocale === "ja" || storedLocale === "en"
+                            ? storedLocale
+                            : /^ja(?:-|$)/i.test(primaryLang.trim())
+                              ? "ja"
+                              : "en";
+                    document.documentElement.lang = resolvedLocale;
                 } catch {}
             })();
         </script>

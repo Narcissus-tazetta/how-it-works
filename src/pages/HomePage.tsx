@@ -2,8 +2,9 @@ import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import livewallpaperCover from "../assets/covers/livewallpaper.jpg";
 import xaeronavCover from "../assets/covers/xaeronav.jpg";
-import { BOOKS } from "../content/books";
+import { getBooks } from "../content/books";
 import { useDocumentMeta } from "../hooks/useDocumentMeta";
+import { useLocale } from "../i18n/LocaleContext";
 
 const COVERS: Record<string, string> = {
     livewallpaper: livewallpaperCover,
@@ -11,23 +12,33 @@ const COVERS: Record<string, string> = {
 };
 
 export function HomePage() {
+    const { locale } = useLocale();
+    const isJa = locale === "ja";
+    const books = getBooks(locale);
+
     useDocumentMeta({ path: "/" });
 
     return (
         <div className="pb-20">
             <header className="mx-auto max-w-5xl px-4 pt-14 pb-10 sm:px-6 sm:pt-20">
-                <p className="text-xs font-bold text-indigo-600 dark:text-indigo-400">設計図で紐解く技術 Book</p>
+                <p className="text-xs font-bold text-indigo-600 dark:text-indigo-400">
+                    {isJa ? "設計図で紐解く技術 Book" : "Visual Architecture Books"}
+                </p>
                 <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-slate-50">
-                    自作アプリの裏側を、設計図から丸ごと理解する。
+                    {isJa
+                        ? "自作アプリの裏側を、設計図から丸ごと理解する。"
+                        : "Understand how real apps work under the hood, starting from the blueprint."}
                 </h1>
                 <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-400">
-                    システム全体マップと構造図、短い重要コードの噛み砕き注釈で、素人でも仕組みの繋がりが描けるレベルまで解説します。
+                    {isJa
+                        ? "システム全体マップと構造図、短い重要コードの噛み砕き注釈で、素人でも仕組みの繋がりが描けるレベルまで解説します。"
+                        : "Interactive system maps, architectural diagrams, and annotated code excerpts that connect every moving piece end to end."}
                 </p>
             </header>
 
             <main className="mx-auto max-w-5xl px-4 sm:px-6">
                 <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-                    {BOOKS.map((book) => {
+                    {books.map((book) => {
                         const diagrams = book.chapters.reduce((sum, c) => sum + c.diagramCount, 0);
                         const cover = COVERS[book.slug];
                         const published = book.status === "published";
@@ -61,12 +72,14 @@ export function HomePage() {
                                                     </span>
                                                 )}
                                                 <span>
-                                                    全 {book.chapters.length} 章 / 図解 {diagrams} 枚
+                                                    {isJa
+                                                        ? `全 ${book.chapters.length} 章 / 図解 ${diagrams} 枚`
+                                                        : `${book.chapters.length} Chapters / ${diagrams} Diagrams`}
                                                 </span>
                                             </>
                                         ) : (
                                             <span className="rounded-full bg-slate-200 px-2 py-0.5 font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-400">
-                                                執筆予定
+                                                {isJa ? "執筆予定" : "Planned"}
                                             </span>
                                         )}
                                     </div>
@@ -88,7 +101,10 @@ export function HomePage() {
                                             ))}
                                         </div>
                                         {published && (
-                                            <ArrowRight className="h-4 w-4 shrink-0 text-indigo-600 transition-transform group-hover:translate-x-0.5 dark:text-indigo-400" />
+                                            <ArrowRight
+                                                className="h-4 w-4 shrink-0 text-indigo-600 transition-transform group-hover:translate-x-0.5 dark:text-indigo-400"
+                                                aria-hidden="true"
+                                            />
                                         )}
                                     </div>
                                 </div>

@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight, BookOpen, ChevronDown, FileCode2, List } from "lucide-react";
 import { Link } from "react-router-dom";
 import type { BookMeta, ChapterMeta } from "../content/books";
+import { useLocale } from "../i18n/LocaleContext";
 
 export interface ChapterTocItem {
     id: string;
@@ -19,6 +20,8 @@ export function BookLayout({
     toc: ChapterTocItem[];
     children: ReactNode;
 }) {
+    const { locale } = useLocale();
+    const isJa = locale === "ja";
     const [activeSectionId, setActiveSectionId] = useState(toc[0]?.id ?? "");
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -52,11 +55,17 @@ export function BookLayout({
         return () => observer.disconnect();
     }, [toc, chapter.slug]);
 
-    const stats = [
-        { label: "図解", value: chapter.diagramCount },
-        { label: "見出し", value: toc.length },
-        { label: "担当ファイル", value: chapter.files.length },
-    ];
+    const stats = isJa
+        ? [
+              { label: "図解", value: chapter.diagramCount },
+              { label: "見出し", value: toc.length },
+              { label: "担当ファイル", value: chapter.files.length },
+          ]
+        : [
+              { label: "Diagrams", value: chapter.diagramCount },
+              { label: "Sections", value: toc.length },
+              { label: "Source Files", value: chapter.files.length },
+          ];
 
     return (
         <div className="lg:flex">
@@ -67,14 +76,14 @@ export function BookLayout({
                         to={`/books/${book.slug}`}
                         className="flex items-center gap-1.5 hover:text-indigo-600 dark:hover:text-indigo-400"
                     >
-                        <BookOpen className="h-3.5 w-3.5 shrink-0" />
+                        <BookOpen className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                         <span>{book.shortName}</span>
                     </Link>
                 </div>
                 <div
                     className="mx-2.5 mt-2.5 mb-3.5 h-[3px] rounded-full bg-slate-200 dark:bg-slate-700"
                     role="progressbar"
-                    aria-label="Book の進捗"
+                    aria-label={isJa ? "Book の進捗" : "Book progress"}
                     aria-valuemin={1}
                     aria-valuemax={book.chapters.length}
                     aria-valuenow={chapterIndex + 1}
@@ -84,7 +93,7 @@ export function BookLayout({
                         style={{ width: `${((chapterIndex + 1) / book.chapters.length) * 100}%` }}
                     />
                 </div>
-                <nav aria-label="Book チャプター一覧">
+                <nav aria-label={isJa ? "Book チャプター一覧" : "Book chapters"}>
                     <ul className="space-y-0.5">
                         {book.chapters.map((item) => {
                             const current = item.slug === chapter.slug;
@@ -134,7 +143,7 @@ export function BookLayout({
 
                     <section className="mt-5 rounded-2xl bg-indigo-50 px-5 py-4 dark:bg-indigo-950/50">
                         <h2 className="text-[13px] font-bold text-indigo-700 dark:text-indigo-300">
-                            この章でわかること
+                            {isJa ? "この章でわかること" : "What You'll Learn"}
                         </h2>
                         <p className="mt-1.5 text-[15px] leading-[1.9] text-slate-800 dark:text-slate-200">
                             {chapter.summary}
@@ -150,24 +159,26 @@ export function BookLayout({
                             className="flex w-full items-center justify-between px-4 py-3 text-xs font-bold text-slate-700 dark:text-slate-200"
                         >
                             <span className="flex items-center gap-1.5">
-                                <List className="h-3.5 w-3.5 text-sky-500" />
+                                <List className="h-3.5 w-3.5 text-sky-500" aria-hidden="true" />
                                 <span>
-                                    目次・チャプター ({chapterIndex + 1} / {book.chapters.length})
+                                    {isJa ? "目次・チャプター" : "Contents & Chapters"} ({chapterIndex + 1} /{" "}
+                                    {book.chapters.length})
                                 </span>
                             </span>
                             <ChevronDown
                                 className={`h-4 w-4 transition-transform ${mobileMenuOpen ? "rotate-180" : ""}`}
+                                aria-hidden="true"
                             />
                         </button>
                         {mobileMenuOpen && (
                             <nav
-                                aria-label="モバイル目次"
+                                aria-label={isJa ? "モバイル目次" : "Mobile table of contents"}
                                 className="space-y-3 border-t border-slate-200 px-3 py-3 dark:border-slate-700"
                             >
                                 {toc.length > 0 && (
                                     <div>
                                         <div className="mb-1 px-2 text-[10.5px] font-bold tracking-wide text-slate-400 uppercase">
-                                            この章の見出し
+                                            {isJa ? "この章の見出し" : "On This Page"}
                                         </div>
                                         <ul className="space-y-1 text-xs">
                                             {toc.map((item) => {
@@ -195,13 +206,13 @@ export function BookLayout({
 
                                 <div className="border-t border-slate-200 pt-2.5 dark:border-slate-700">
                                     <div className="mb-1 flex items-center justify-between px-2 text-[10.5px] font-bold tracking-wide text-slate-400 uppercase">
-                                        <span>全チャプター</span>
+                                        <span>{isJa ? "全チャプター" : "All Chapters"}</span>
                                         <Link
                                             to={`/books/${book.slug}`}
                                             onClick={() => setMobileMenuOpen(false)}
                                             className="text-sky-600 dark:text-sky-400"
                                         >
-                                            全体図へ
+                                            {isJa ? "全体図へ" : "Overview"}
                                         </Link>
                                     </div>
                                     <ul className="space-y-1 text-xs">
@@ -236,8 +247,8 @@ export function BookLayout({
                     {/* Referenced source files */}
                     <div className="mt-5 mb-8 flex flex-wrap items-center gap-1.5 text-xs">
                         <span className="inline-flex items-center gap-1 font-bold text-slate-500 dark:text-slate-400">
-                            <FileCode2 className="h-3.5 w-3.5 text-indigo-500" />
-                            <span>担当ファイル:</span>
+                            <FileCode2 className="h-3.5 w-3.5 text-indigo-500" aria-hidden="true" />
+                            <span>{isJa ? "担当ファイル:" : "Source files:"}</span>
                         </span>
                         {chapter.files.map((file) => (
                             <code
@@ -258,10 +269,13 @@ export function BookLayout({
                                 to={`/books/${book.slug}/${prevChapter.slug}`}
                                 className="group flex items-center gap-3 rounded-xl border border-slate-200 p-3.5 transition-colors hover:border-sky-300 hover:bg-sky-50/40 dark:border-slate-700 dark:hover:border-sky-700 dark:hover:bg-sky-950/30"
                             >
-                                <ArrowLeft className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-sky-500" />
+                                <ArrowLeft
+                                    className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-sky-500"
+                                    aria-hidden="true"
+                                />
                                 <div className="min-w-0">
                                     <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                                        前の章 ({prevChapter.number})
+                                        {isJa ? `前の章 (${prevChapter.number})` : `Previous (${prevChapter.number})`}
                                     </div>
                                     <div className="truncate text-sm font-bold text-slate-900 dark:text-slate-100">
                                         {prevChapter.shortTitle}
@@ -273,13 +287,16 @@ export function BookLayout({
                                 to={`/books/${book.slug}`}
                                 className="group flex items-center gap-3 rounded-xl border border-slate-200 p-3.5 transition-colors hover:border-sky-300 hover:bg-sky-50/40 dark:border-slate-700 dark:hover:border-sky-700 dark:hover:bg-sky-950/30"
                             >
-                                <ArrowLeft className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-sky-500" />
+                                <ArrowLeft
+                                    className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-sky-500"
+                                    aria-hidden="true"
+                                />
                                 <div className="min-w-0">
                                     <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                                        Book トップへ
+                                        {isJa ? "Book トップへ" : "Book Overview"}
                                     </div>
                                     <div className="truncate text-sm font-bold text-slate-900 dark:text-slate-100">
-                                        全体アーキテクチャ図を見る
+                                        {isJa ? "全体アーキテクチャ図を見る" : "View Architecture Map"}
                                     </div>
                                 </div>
                             </Link>
@@ -292,13 +309,16 @@ export function BookLayout({
                             >
                                 <div className="min-w-0">
                                     <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                                        次の章 ({nextChapter.number})
+                                        {isJa ? `次の章 (${nextChapter.number})` : `Next (${nextChapter.number})`}
                                     </div>
                                     <div className="truncate text-sm font-bold text-slate-900 dark:text-slate-100">
                                         {nextChapter.shortTitle}
                                     </div>
                                 </div>
-                                <ArrowRight className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-sky-500" />
+                                <ArrowRight
+                                    className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-sky-500"
+                                    aria-hidden="true"
+                                />
                             </Link>
                         ) : (
                             <Link
@@ -307,13 +327,16 @@ export function BookLayout({
                             >
                                 <div className="min-w-0">
                                     <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                                        読了！
+                                        {isJa ? "読了！" : "Completed!"}
                                     </div>
                                     <div className="truncate text-sm font-bold text-slate-900 dark:text-slate-100">
-                                        Book 目次へ戻る
+                                        {isJa ? "Book 目次へ戻る" : "Back to Book Index"}
                                     </div>
                                 </div>
-                                <BookOpen className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-sky-500" />
+                                <BookOpen
+                                    className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-sky-500"
+                                    aria-hidden="true"
+                                />
                             </Link>
                         )}
                     </div>
@@ -323,10 +346,10 @@ export function BookLayout({
                 {toc.length > 0 && (
                     <aside className="sticky top-24 hidden h-fit w-44 shrink-0 xl:block">
                         <div className="mb-3 flex items-center gap-1.5 text-xs font-bold text-slate-900 dark:text-slate-100">
-                            <List className="h-3.5 w-3.5 text-indigo-500" />
-                            <span>この章の見出し</span>
+                            <List className="h-3.5 w-3.5 text-indigo-500" aria-hidden="true" />
+                            <span>{isJa ? "この章の見出し" : "On This Page"}</span>
                         </div>
-                        <nav aria-label="章内目次">
+                        <nav aria-label={isJa ? "章内目次" : "In-chapter table of contents"}>
                             <ul>
                                 {toc.map((item) => {
                                     const active = activeSectionId === item.id;

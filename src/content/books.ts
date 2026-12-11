@@ -1,3 +1,5 @@
+import type { Locale } from "../i18n/LocaleContext";
+
 export interface ChapterMeta {
     slug: string;
     number: string;
@@ -22,7 +24,7 @@ export interface BookMeta {
     chapters: ChapterMeta[];
 }
 
-export const BOOKS: BookMeta[] = [
+export const BOOKS_JA: BookMeta[] = [
     {
         slug: "livewallpaper",
         shortName: "LiveWallpaper",
@@ -274,10 +276,270 @@ export const BOOKS: BookMeta[] = [
     },
 ];
 
-export function findBook(slug: string): BookMeta | undefined {
-    return BOOKS.find((book) => book.slug === slug);
+export const BOOKS_EN: BookMeta[] = [
+    {
+        slug: "livewallpaper",
+        shortName: "LiveWallpaper",
+        title: "LiveWallpaper Deep Dive — The Full Engineering Behind Animated Desktop Wallpapers on macOS",
+        subtitle:
+            "Even simply playing a video behind desktop icons on macOS is full of hidden obstacles. Across 8 chapters and 24 diagrams, this book unpacks window layering, video/Web playback, Metal GPU rendering, power management, QuickJS sandboxing, automated switching, and the Cloudflare community store.",
+        emoji: "🖼️",
+        tags: ["Swift", "AppKit", "AVFoundation", "Metal", "QuickJS", "Cloudflare Workers"],
+        publishedAt: "2026-12-10",
+        targetVersion: "v1.5.3",
+        repoUrl: "https://github.com/Narcissus-tazetta/LiveWallpaper",
+        status: "published",
+        chapters: [
+            {
+                slug: "overview",
+                number: "Ch. 0",
+                title: "System Blueprint: 7 Core Subsystems & How a Wallpaper Reaches the Screen",
+                shortTitle: "System Blueprint",
+                summary:
+                    "Breaks the entire app into 7 functional blocks and traces the end-to-end data flow from launch to pixels on screen.",
+                diagramCount: 2,
+                files: ["WallpaperModel.swift", "AppDelegate.swift", "PlayerView.swift"],
+            },
+            {
+                slug: "window-and-space",
+                number: "Ch. 1",
+                title: "Sliding a Window Behind the Desktop (Z-Order, Multi-Display & Spaces)",
+                shortTitle: "Windows & Spaces",
+                summary:
+                    "How to place a borderless, click-through window behind desktop icons, follow every virtual Space, and render cursor effects.",
+                diagramCount: 3,
+                files: [
+                    "WallpaperModel+Windowing.swift",
+                    "WallpaperModel+Spaces.swift",
+                    "CGSSpacesBridge.swift",
+                    "CursorEffectsOverlayView.swift",
+                ],
+            },
+            {
+                slug: "video-and-loop",
+                number: "Ch. 2",
+                title: "Seamless Video Looping (7-Layer Player, Mid-Clip Loops & Lightweight Proxies)",
+                shortTitle: "Video & Looping",
+                summary:
+                    "Avoiding Apple's AVPlayerLooper pitfalls, 4K proxy transcoding, GIF/HDR support, plus input, Now Playing, and system audio bridges for Web wallpapers.",
+                diagramCount: 4,
+                files: [
+                    "PlayerView.swift",
+                    "WallpaperLoopBuilder.swift",
+                    "LightweightProxyCache.swift",
+                    "AnimatedImageTranscoder.swift",
+                    "WebPlayerView.swift",
+                ],
+            },
+            {
+                slug: "metal-engine",
+                number: "Ch. 3",
+                title: "Real-Time 3D, Particles & Effects in the Metal Scene Engine",
+                shortTitle: "Metal Scene Engine",
+                summary:
+                    "The 6-stage GPU pipeline, 3 pixel-exact optimizations, background decode stopping, Draco/MeshOptimizer decompression, Core ML depth estimation, and Bluestein FFT audio reactivity.",
+                diagramCount: 4,
+                files: [
+                    "SceneRenderer+Composite.swift",
+                    "SceneParticleSimulator.swift",
+                    "SceneModelRenderer.swift",
+                    "SceneAI.swift",
+                    "SceneAudioAnalyzer.swift",
+                ],
+            },
+            {
+                slug: "power-state-machine",
+                number: "Ch. 4",
+                title: "Zero-Waste Power Management: 3-Stage Pause & Deep Suspend",
+                shortTitle: "Power State Machine",
+                summary:
+                    "Freezing on a still frame when occluded by other windows, releasing decoders after 10 seconds, and throttling quality on battery power.",
+                diagramCount: 3,
+                files: [
+                    "WallpaperModel+Coverage.swift",
+                    "WallpaperModel+DeepSuspend.swift",
+                    "WallpaperModel+PowerPolicy.swift",
+                ],
+            },
+            {
+                slug: "script-sandbox",
+                number: "Ch. 5",
+                title: "Safe Programmable Motion: QuickJS Sandbox & SHA-256 Fingerprints",
+                shortTitle: "QuickJS Sandbox",
+                summary:
+                    "Enforcing strict time and memory budgets so scripts can never freeze macOS, paired with SHA-256 fingerprint approval on every code change.",
+                diagramCount: 2,
+                files: ["SceneFrameEvaluator.swift", "SceneScriptRuntime.swift", "SceneScriptPermissions.swift"],
+            },
+            {
+                slug: "auto-switch",
+                number: "Ch. 6",
+                title: "Automatic Switching by Time, Solar Position, Weather & Focus Mode",
+                shortTitle: "Auto-Switch & Solar",
+                summary:
+                    "Unifying 13 trigger sources in one evaluation engine, NOAA sunrise/sunset math, MET Norway weather caching, and reading the macOS Focus Mode DB.",
+                diagramCount: 3,
+                files: [
+                    "WallpaperModel+Schedule.swift",
+                    "SolarDay.swift",
+                    "ScheduleWeather.swift",
+                    "FocusModeStore.swift",
+                ],
+            },
+            {
+                slug: "os-and-store",
+                number: "Ch. 7",
+                title: "Lock Screen Sync, .lwpkg Packages & the Cloudflare Community Store",
+                shortTitle: "OS Integration & Store",
+                summary:
+                    "Lock screen Aerial syncing, .lwpkg bundles with Quick Look, Cloudflare Workers/R2/D1 Store, screensaver integration, and signing/automation.",
+                diagramCount: 3,
+                files: [
+                    "LockScreenSyncService.swift",
+                    "PackageTypes.swift",
+                    "store-worker/src/index.ts",
+                    "LiveWallpaperSaverView.swift",
+                    "GlobalHotKeyCenter.swift",
+                ],
+            },
+        ],
+    },
+    {
+        slug: "xaeronav",
+        shortName: "XaeroNav",
+        title: "XaeroNav Deep Dive — Multi-Layer Long-Distance Pathfinding in Minecraft",
+        subtitle:
+            "Unifying walking, digging, bridging, flying (Elytra & Happy Ghast), and riding trains under a single currency — time in ticks. Across 7 chapters and 17 diagrams, explore detailed A*, navigation graphs, 3D coarse voxel routing, async streaming state machines, and 45-target Stonecutter builds.",
+        emoji: "🧭",
+        tags: ["Java", "Minecraft", "A*", "Navigation Graph", "Voxel", "Stonecutter"],
+        publishedAt: "2026-12-11",
+        targetVersion: "v1.3.1+",
+        repoUrl: "https://github.com/Narcissus-tazetta/XaeroNav",
+        status: "published",
+        chapters: [
+            {
+                slug: "overview",
+                number: "Ch. 0",
+                title: "System Blueprint: 5 Planning Layers & How a Route Reaches the Screen",
+                shortTitle: "System Blueprint",
+                summary:
+                    "An overview of the multi-layer architecture bridging loaded and unloaded chunks, how 242 files divide responsibilities, and the 4 routing modes.",
+                diagramCount: 2,
+                files: ["PathfindingState.java", "AStarPathfinder.java", "WindowField.java"],
+            },
+            {
+                slug: "cost-and-astar",
+                number: "Ch. 1",
+                title: "Tick-Unified Cost Modeling & Detailed A*",
+                shortTitle: "Tick Costs & A*",
+                summary:
+                    "Deriving movement costs from Minecraft's physics recurrence, the 3.0-tick step penalty, PathEdits for tracking dug blocks, and node-budget partial paths.",
+                diagramCount: 2,
+                files: [
+                    "ActionCosts.java",
+                    "DigCost.java",
+                    "AStarPathfinder.java",
+                    "GroundMoves.java",
+                    "PathEdits.java",
+                ],
+            },
+            {
+                slug: "nav-graph",
+                number: "Ch. 2",
+                title: "Navigation Graph: A Remaining-Cost Map of the Loaded World",
+                shortTitle: "Navigation Graph",
+                summary:
+                    "224/160-block sliding windows, 8x2 SectionShell faces, reverse Dial's algorithm, 3 routing modes, and online ETA scale calibration.",
+                diagramCount: 3,
+                files: [
+                    "NavGraph.java",
+                    "WindowField.java",
+                    "SectionShell.java",
+                    "NavGraphGuide.java",
+                    "FarScaleCalibration.java",
+                ],
+            },
+            {
+                slug: "coarse-and-voxel",
+                number: "Ch. 3",
+                title: "Beyond Render Distance: Coarse Routing, Corridors & Nether 3D Voxels",
+                shortTitle: "Coarse & 3D Voxels",
+                summary:
+                    "Layer-1 coarse routes and Layer-2 corridors, Overworld reverse surface Dijkstra (SurfaceCostToGo), Nether 4x4x4 voxel grids, and per-dimension guide selection.",
+                diagramCount: 3,
+                files: [
+                    "CoarseRouter.java",
+                    "CorridorLegSolver.java",
+                    "SurfaceCostToGo.java",
+                    "VoxelTerrain.java",
+                    "VoxelCostToGo.java",
+                ],
+            },
+            {
+                slug: "streaming-lifecycle",
+                number: "Ch. 4",
+                title: "Growing Routes While Walking: Async Ownership, Extend, Splice, Review & Recovery",
+                shortTitle: "Async Route Lifecycle",
+                summary:
+                    "Generation checks and immutable snapshots, extending, splicing, periodic review/validation, Nether 128-block lookahead commits, 4-stage escalation, and waypoints.",
+                diagramCount: 3,
+                files: [
+                    "PathfindingState.java",
+                    "PathfindingExecutor.java",
+                    "Extend.java",
+                    "Splice.java",
+                    "RouteReview.java",
+                    "PathValidator.java",
+                ],
+            },
+            {
+                slug: "flight-and-transit",
+                number: "Ch. 5",
+                title: "Elytra Flight, Rail Transit (Minecart / MTR / Create), Mounts & Nether Shortcuts",
+                shortTitle: "Flight & Transit",
+                summary:
+                    "6-block AirGrid, SkyGuide, Happy Ghast flight, MTR/CRN rail networks and escalators, Nautilus & Sable mounts, and cross-dimension 1:8 coordinate shortcuts.",
+                diagramCount: 2,
+                files: [
+                    "AirGrid.java",
+                    "SkyGuide.java",
+                    "GhastFlight.java",
+                    "RailNetwork.java",
+                    "TransitService.java",
+                    "CrnTransit.java",
+                    "DimensionHop.java",
+                ],
+            },
+            {
+                slug: "rendering-and-multiloader",
+                number: "Ch. 6",
+                title: "World, Xaero Map & Diorama Rendering + 45-Node Stonecutter Distribution",
+                shortTitle: "Rendering & Multiloader",
+                summary:
+                    "4 visual outputs from NavigationView & MapPathOverlay.Snapshot, 40-tick XaeroHookHealth monitoring, and verified 45-target builds across MC 1.16.5–26.3.",
+                diagramCount: 2,
+                files: [
+                    "PathRenderer.java",
+                    "MapPathOverlay.java",
+                    "XaeroHookHealth.java",
+                    "stonecutter.properties.toml",
+                ],
+            },
+        ],
+    },
+];
+
+// Kept for build-time tools (e.g. vite.config.ts sitemapPlugin)
+export const BOOKS: BookMeta[] = BOOKS_JA;
+
+export function getBooks(locale: Locale): BookMeta[] {
+    return locale === "en" ? BOOKS_EN : BOOKS_JA;
 }
 
-export function findChapter(bookSlug: string, chapterSlug: string): ChapterMeta | undefined {
-    return findBook(bookSlug)?.chapters.find((chapter) => chapter.slug === chapterSlug);
+export function findBook(slug: string, locale: Locale = "ja"): BookMeta | undefined {
+    return getBooks(locale).find((book) => book.slug === slug);
+}
+
+export function findChapter(bookSlug: string, chapterSlug: string, locale: Locale = "ja"): ChapterMeta | undefined {
+    return findBook(bookSlug, locale)?.chapters.find((chapter) => chapter.slug === chapterSlug);
 }

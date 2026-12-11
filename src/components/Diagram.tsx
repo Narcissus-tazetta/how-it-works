@@ -1,8 +1,17 @@
 import type { ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 import { ExternalLink, MoveHorizontal, Network } from "lucide-react";
+import { useLocale } from "../i18n/LocaleContext";
 
 export type DiagTone = "sky" | "indigo" | "violet" | "emerald" | "amber" | "rose" | "slate";
+
+function estimateLabelWidth(text: string, cjkWidth: number, asciiWidth: number, padding: number, minWidth: number) {
+    let total = 0;
+    for (const ch of text) {
+        total += ch.charCodeAt(0) <= 0x7f ? asciiWidth : cjkWidth;
+    }
+    return Math.max(minWidth, Math.ceil(total + padding));
+}
 
 const NODE_TONE_CLASSES: Record<
     DiagTone,
@@ -101,6 +110,8 @@ export function DiagramCard({
     hasInteractiveNodes?: boolean;
     children: ReactNode;
 }) {
+    const { locale } = useLocale();
+
     return (
         <figure
             id={id}
@@ -111,7 +122,7 @@ export function DiagramCard({
                     <div className="flex flex-wrap items-center gap-2">
                         {number && (
                             <span className="inline-flex items-center gap-1 rounded bg-indigo-500/10 px-2 py-0.5 font-mono text-[11px] font-bold text-indigo-700 dark:bg-indigo-400/15 dark:text-indigo-300">
-                                <Network className="h-3 w-3" />
+                                <Network className="h-3 w-3" aria-hidden="true" />
                                 {number}
                             </span>
                         )}
@@ -121,7 +132,7 @@ export function DiagramCard({
                 </div>
                 {interactiveHint && (
                     <span className="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-2.5 py-1 text-[11px] font-semibold text-indigo-700 ring-1 ring-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:ring-indigo-800">
-                        <ExternalLink className="h-3 w-3" />
+                        <ExternalLink className="h-3 w-3" aria-hidden="true" />
                         {interactiveHint}
                     </span>
                 )}
@@ -155,8 +166,10 @@ export function DiagramCard({
             )}
 
             <div className="flex items-center justify-end gap-1 border-b border-slate-100 bg-slate-50/30 px-3 py-1 text-[10.5px] text-slate-500 md:hidden dark:border-slate-800 dark:bg-slate-900/40 dark:text-slate-400">
-                <MoveHorizontal className="h-3 w-3" />
-                <span>図は左右にスクロールできます</span>
+                <MoveHorizontal className="h-3 w-3" aria-hidden="true" />
+                <span>
+                    {locale === "ja" ? "図は左右にスクロールできます" : "Swipe horizontally to view the full diagram"}
+                </span>
             </div>
 
             <div className="overflow-x-auto bg-[radial-gradient(#cbd5e1_0.8px,transparent_0.8px)] bg-[length:16px_16px] p-3 sm:p-4 dark:bg-[radial-gradient(#1e293b_0.8px,transparent_0.8px)]">
@@ -232,6 +245,7 @@ export function DiagGroup({
     tone?: DiagTone;
 }) {
     const t = NODE_TONE_CLASSES[tone];
+    const badgeW = Math.min(w - 24, estimateLabelWidth(label, 10.5, 6.6, 22, 96));
     return (
         <g>
             <rect
@@ -244,14 +258,7 @@ export function DiagGroup({
                 strokeDasharray="5 4"
                 className="fill-white/75 stroke-slate-300 dark:fill-slate-900/55 dark:stroke-slate-700"
             />
-            <rect
-                x={x + 12}
-                y={y - 10}
-                width={Math.max(96, label.length * 10.5 + 24)}
-                height={20}
-                rx={6}
-                className={t.badgeBg}
-            />
+            <rect x={x + 12} y={y - 10} width={badgeW} height={20} rx={6} className={t.badgeBg} />
             <text x={x + 22} y={y + 3.5} className={`text-[10.5px] font-bold ${t.badgeText}`}>
                 {label}
             </text>
@@ -283,12 +290,14 @@ export function DiagNode({
     to?: string;
 }) {
     const navigate = useNavigate();
+    const { locale } = useLocale();
     const t = NODE_TONE_CLASSES[tone];
     const cx = x + w / 2;
     const isClickable = Boolean(to);
     const hasBodyLines = Boolean(lines && lines.length > 0);
     const titleY = hasBodyLines ? y + 21 : subtitle ? (isClickable ? y + h / 2 - 8 : y + h / 2 - 4) : y + h / 2 + 4;
     const subtitleY = hasBodyLines ? y + 37 : isClickable ? y + h / 2 + 8 : y + h / 2 + 13;
+    const badgeW = badge ? estimateLabelWidth(badge, 9.5, 5.8, 12, 54) : 0;
 
     const inner = (
         <>
@@ -307,9 +316,9 @@ export function DiagNode({
             />
             {badge && (
                 <>
-                    <rect x={x + w - 62} y={y + 6} width={54} height={16} rx={5} className={t.badgeBg} />
+                    <rect x={x + w - badgeW - 8} y={y + 6} width={badgeW} height={16} rx={5} className={t.badgeBg} />
                     <text
-                        x={x + w - 35}
+                        x={x + w - badgeW / 2 - 8}
                         y={y + 17}
                         textAnchor="middle"
                         className={`text-[9px] font-bold ${t.badgeText}`}
@@ -354,7 +363,7 @@ export function DiagNode({
                     textAnchor="end"
                     className="fill-indigo-600 text-[9.5px] font-bold opacity-85 group-hover:opacity-100 dark:fill-indigo-400"
                 >
-                    章を開く →
+                    {locale === "ja" ? "章を開く →" : "Open →"}
                 </text>
             )}
         </>
@@ -368,7 +377,7 @@ export function DiagNode({
                     e.preventDefault();
                     navigate(to);
                 }}
-                aria-label={`${title} の章を開く`}
+                aria-label={locale === "ja" ? `${title} の章を開く` : `Open chapter: ${title}`}
                 className="group cursor-pointer focus:outline-none [&:focus-visible_rect:first-child]:stroke-indigo-500 [&:focus-visible_rect:first-child]:stroke-[2.8]"
             >
                 {inner}
@@ -397,7 +406,7 @@ export function DiagArrow({
     labelY?: number;
 }) {
     const strokeClass = ARROW_STROKE_CLASSES[tone];
-    const labelWidth = label ? Math.max(44, label.length * 7.8 + 16) : 0;
+    const labelWidth = label ? estimateLabelWidth(label, 8.2, 5.6, 16, 44) : 0;
 
     return (
         <g>
