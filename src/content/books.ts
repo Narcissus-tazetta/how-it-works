@@ -152,15 +152,125 @@ export const BOOKS: BookMeta[] = [
     {
         slug: "xaeronav",
         shortName: "XaeroNav",
-        title: "XaeroNav 完全解剖 — Minecraft 長距離経路探索の3階層設計",
+        title: "XaeroNav 完全解剖 — Minecraft 長距離経路探索の多層設計",
         subtitle:
-            "歩ける・掘れる・飛べる（エリトラ）を「時間コスト」で統一し、詳細 A*・航法グラフ・3D 粗層を組み合わせて数千ブロック先の道を引く仕組み。（執筆予定）",
+            "歩ける・掘れる・橋を架けられる・飛べる（エリトラ/ハッピーガスト）・電車に乗れるを「時間（tick）」で統一し、詳細 A*・航法グラフ・3D 粗層・非同期状態機械・45 ターゲットの Stonecutter 配布までを全7章・17枚の図解で解き明かします。",
         emoji: "🧭",
-        tags: ["Java", "Minecraft", "A*", "Navigation Graph", "Voxel"],
-        publishedAt: "執筆予定",
+        tags: ["Java", "Minecraft", "A*", "Navigation Graph", "Voxel", "Stonecutter"],
+        publishedAt: "2026-12-11",
+        targetVersion: "v1.3.1+",
         repoUrl: "https://github.com/Narcissus-tazetta/XaeroNav",
-        status: "planned",
-        chapters: [],
+        status: "published",
+        chapters: [
+            {
+                slug: "overview",
+                number: "第0章",
+                title: "全体設計図: 5つの探索層と1本のルートが画面に届くまで",
+                shortTitle: "全体設計図",
+                summary:
+                    "描画距離の外と中を繋ぐ多層アーキテクチャ、242ファイルの役割分担、徒歩・ネザー・空中・鉄道の4ルートを一望します。",
+                diagramCount: 2,
+                files: ["PathfindingState.java", "AStarPathfinder.java", "WindowField.java"],
+            },
+            {
+                slug: "cost-and-astar",
+                number: "第1章",
+                title: "「時間（tick）」で統一したコスト設計と詳細 A*",
+                shortTitle: "時間コストと詳細 A*",
+                summary:
+                    "Minecraft 本体の物理漸化式から導く移動コスト、段差手間 3.0 tick、掘削跡を踏まない PathEdits、ノード数打ち切りと部分経路を解説。",
+                diagramCount: 2,
+                files: [
+                    "ActionCosts.java",
+                    "DigCost.java",
+                    "AStarPathfinder.java",
+                    "GroundMoves.java",
+                    "PathEdits.java",
+                ],
+            },
+            {
+                slug: "nav-graph",
+                number: "第2章",
+                title: "航法グラフ: 読み込み済み範囲の「残りコストの地図」",
+                shortTitle: "航法グラフ",
+                summary:
+                    "半径 224/160 ブロックの窓、水平8×垂直2の殻（SectionShell）、逆向き Dial 法、3種の経路モードと ETA 倍率学習を解説。",
+                diagramCount: 3,
+                files: [
+                    "NavGraph.java",
+                    "WindowField.java",
+                    "SectionShell.java",
+                    "NavGraphGuide.java",
+                    "FarScaleCalibration.java",
+                ],
+            },
+            {
+                slug: "coarse-and-voxel",
+                number: "第3章",
+                title: "描画距離の外を読む: 層1 粗いルート・層2 廊下・ネザー 3D 粗層",
+                shortTitle: "粗い層とネザー 3D 粗層",
+                summary:
+                    "層1粗ルートと層2廊下、現世窓外の地表逆向き Dijkstra（SurfaceCostToGo）、ネザー専用 4×4×4 ボクセル格子と次元別ガイド切替。",
+                diagramCount: 3,
+                files: [
+                    "CoarseRouter.java",
+                    "CorridorLegSolver.java",
+                    "SurfaceCostToGo.java",
+                    "VoxelTerrain.java",
+                    "VoxelCostToGo.java",
+                ],
+            },
+            {
+                slug: "streaming-lifecycle",
+                number: "第4章",
+                title: "歩きながら経路を育てる: 非同期所有権・継ぎ足し・合流・見直し・詰まり回復",
+                shortTitle: "非同期と経路の育成",
+                summary:
+                    "generation 照合と不変スナップショット、継ぎ足し・合流・見直し・定期検証、ネザー128ブロック先行確定、4段階エスカレーションと経由地。",
+                diagramCount: 3,
+                files: [
+                    "PathfindingState.java",
+                    "PathfindingExecutor.java",
+                    "Extend.java",
+                    "Splice.java",
+                    "RouteReview.java",
+                    "PathValidator.java",
+                ],
+            },
+            {
+                slug: "flight-and-transit",
+                number: "第5章",
+                title: "エリトラ空中経路・鉄道（トロッコ/MTR/Create）・乗り物・ネザー近道",
+                shortTitle: "空中・鉄道・乗り物",
+                summary:
+                    "6ブロック角 AirGrid・SkyGuide・ハッピーガスト飛行、MTR/CRN 鉄道とエスカレーター、オウムガイ・Sable 乗り物と次元跨ぎ換算。",
+                diagramCount: 2,
+                files: [
+                    "AirGrid.java",
+                    "SkyGuide.java",
+                    "GhastFlight.java",
+                    "RailNetwork.java",
+                    "TransitService.java",
+                    "CrnTransit.java",
+                    "DimensionHop.java",
+                ],
+            },
+            {
+                slug: "rendering-and-multiloader",
+                number: "第6章",
+                title: "ワールド・Xaero 地図・Diorama 描画と Stonecutter 45ノード配布",
+                shortTitle: "描画とマルチローダー",
+                summary:
+                    "NavigationView と MapPathOverlay.Snapshot からの4出力、XaeroHookHealth の40tick監視、MC 1.16.5〜26.3 × 3ローダーの45ノード検証配布。",
+                diagramCount: 2,
+                files: [
+                    "PathRenderer.java",
+                    "MapPathOverlay.java",
+                    "XaeroHookHealth.java",
+                    "stonecutter.properties.toml",
+                ],
+            },
+        ],
     },
 ];
 

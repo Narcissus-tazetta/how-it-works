@@ -1,6 +1,7 @@
 import { ArrowLeft } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import { LIVEWALLPAPER_CHAPTERS } from "../books/livewallpaper";
+import { XAERONAV_CHAPTERS } from "../books/xaeronav";
 import { findBook } from "../content/books";
 
 export function BookChapterPage() {
@@ -8,6 +9,14 @@ export function BookChapterPage() {
 
     if (bookSlug === "livewallpaper" && chapterSlug) {
         const entry = LIVEWALLPAPER_CHAPTERS[chapterSlug];
+        if (entry) {
+            const ChapterComponent = entry.Component;
+            return <ChapterComponent />;
+        }
+    }
+
+    if (bookSlug === "xaeronav" && chapterSlug) {
+        const entry = XAERONAV_CHAPTERS[chapterSlug];
         if (entry) {
             const ChapterComponent = entry.Component;
             return <ChapterComponent />;

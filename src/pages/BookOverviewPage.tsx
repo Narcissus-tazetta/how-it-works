@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowRight, BookOpen, FileCode2, Network } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import { SystemArchitectureDiagram } from "../books/livewallpaper/diagrams/ArchitectureMap";
+import { XaeroNavArchitectureDiagram } from "../books/xaeronav/diagrams/ArchitectureMap";
 import { findBook } from "../content/books";
 
 export function BookOverviewPage() {
@@ -114,6 +115,7 @@ export function BookOverviewPage() {
                         まずは全体がどんな部品で組み立てられているかを一目で掴み、気になる箱をクリックして詳しい仕組みへ進めます。
                     </p>
                     {book.slug === "livewallpaper" && <SystemArchitectureDiagram />}
+                    {book.slug === "xaeronav" && <XaeroNavArchitectureDiagram />}
                 </section>
 
                 {/* Chapters Index */}
