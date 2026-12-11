@@ -21,6 +21,9 @@ jobs:
               with:
                   bun-version: 1.3.14
             - run: bun install --frozen-lockfile
+            - run: bun run format:check
+            - run: bun run tsc
+            - run: bun run lint
             - run: bun run build
             - name: Deploy production site
               run: npx --yes wrangler@4.64.0 pages deploy dist --project-name how-it-works --branch main

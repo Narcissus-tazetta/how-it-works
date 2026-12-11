@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import livewallpaperCover from "../assets/covers/livewallpaper.jpg";
 import xaeronavCover from "../assets/covers/xaeronav.jpg";
 import { BOOKS } from "../content/books";
+import { useDocumentMeta } from "../hooks/useDocumentMeta";
 
 const COVERS: Record<string, string> = {
     livewallpaper: livewallpaperCover,
@@ -10,6 +11,8 @@ const COVERS: Record<string, string> = {
 };
 
 export function HomePage() {
+    useDocumentMeta({ path: "/" });
+
     return (
         <div className="pb-20">
             <header className="mx-auto max-w-5xl px-4 pt-14 pb-10 sm:px-6 sm:pt-20">

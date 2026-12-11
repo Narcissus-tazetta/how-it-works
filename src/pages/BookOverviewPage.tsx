@@ -1,14 +1,51 @@
+import { lazy, Suspense } from "react";
 import { ArrowLeft, ArrowRight, BookOpen, FileCode2, Network } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
-import { SystemArchitectureDiagram } from "../books/livewallpaper/diagrams/ArchitectureMap";
-import { XaeroNavArchitectureDiagram } from "../books/xaeronav/diagrams/ArchitectureMap";
 import { findBook } from "../content/books";
+import { SITE_NAME, useDocumentMeta } from "../hooks/useDocumentMeta";
+
+const SystemArchitectureDiagram = lazy(() =>
+    import("../books/livewallpaper/diagrams/ArchitectureMap").then((m) => ({
+        default: m.SystemArchitectureDiagram,
+    })),
+);
+
+const XaeroNavArchitectureDiagram = lazy(() =>
+    import("../books/xaeronav/diagrams/ArchitectureMap").then((m) => ({
+        default: m.XaeroNavArchitectureDiagram,
+    })),
+);
+
+function DiagramFallback() {
+    return (
+        <div
+            aria-busy="true"
+            className="flex h-64 items-center justify-center rounded-2xl border border-slate-200/80 bg-white text-xs text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400"
+        >
+            全体アーキテクチャマップを読み込み中…
+        </div>
+    );
+}
 
 export function BookOverviewPage() {
     const { bookSlug } = useParams<{ bookSlug: string }>();
     const book = bookSlug ? findBook(bookSlug) : undefined;
+    const isPublished = book?.status === "published";
 
-    if (!book || book.status !== "published") {
+    useDocumentMeta(
+        isPublished && book
+            ? {
+                  title: `${book.title} | ${SITE_NAME}`,
+                  description: book.subtitle,
+                  path: `/books/${book.slug}`,
+              }
+            : {
+                  title: `Book が見つかりませんでした | ${SITE_NAME}`,
+                  path: bookSlug ? `/books/${bookSlug}` : "/",
+              },
+    );
+
+    if (!book || !isPublished) {
         return (
             <div className="mx-auto max-w-2xl px-4 py-20 text-center">
                 <div className="rounded-2xl border border-slate-200 bg-white p-8 dark:border-slate-800 dark:bg-slate-900">
@@ -114,8 +151,10 @@ export function BookOverviewPage() {
                     <p className="mb-4 text-xs text-slate-600 dark:text-slate-400">
                         まずは全体がどんな部品で組み立てられているかを一目で掴み、気になる箱をクリックして詳しい仕組みへ進めます。
                     </p>
-                    {book.slug === "livewallpaper" && <SystemArchitectureDiagram />}
-                    {book.slug === "xaeronav" && <XaeroNavArchitectureDiagram />}
+                    <Suspense fallback={<DiagramFallback />}>
+                        {book.slug === "livewallpaper" && <SystemArchitectureDiagram />}
+                        {book.slug === "xaeronav" && <XaeroNavArchitectureDiagram />}
+                    </Suspense>
                 </section>
 
                 {/* Chapters Index */}
