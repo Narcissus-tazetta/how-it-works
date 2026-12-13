@@ -24,7 +24,92 @@ export interface BookMeta {
     chapters: ChapterMeta[];
 }
 
+export const TIMETREE_BOOKS: Record<Locale, BookMeta> = {
+    ja: {
+        slug: "timetree-sync",
+        shortName: "TimeTree 同期",
+        title: "TimeTree ↔ Google Calendar — 予定を両方で編集したら？",
+        subtitle:
+            "時刻とタイトルの同時編集、削除と更新の衝突、API が整えた値。Rust の同期処理を、1組の予定を追いながら読み解きます。",
+        emoji: "🗓️",
+        tags: ["Rust", "Cloudflare Workers", "D1", "Three-way Merge"],
+        publishedAt: "2026-12-13",
+        status: "published",
+        chapters: [
+            {
+                slug: "overview",
+                number: "第0章",
+                title: "2つのカレンダーを、1組ずつ同期する",
+                shortTitle: "全体設計図",
+                summary: "約3時間ごとの同期が、両側の取得・ID の照合・差分の反映をどの順番で進めるか。",
+                diagramCount: 1,
+                files: ["worker/src/sync.rs", "core/src/event.rs"],
+            },
+            {
+                slug: "three-way-merge",
+                number: "第1章",
+                title: "タイトルと時刻を別々に変えても、両方残せる",
+                shortTitle: "三方向マージ",
+                summary: "側ごとに持つ前回値と項目単位の変更検出で、互いの編集を合流させる仕組み。",
+                diagramCount: 1,
+                files: ["core/src/merge.rs", "core/src/event.rs"],
+            },
+            {
+                slug: "deletions-and-retries",
+                number: "第2章",
+                title: "削除と編集が重なったとき、どう復元するか",
+                shortTitle: "削除・中断・再試行",
+                summary: "削除を伝える条件と、外部 API への書き込み直後に同期が止まった場合の扱い。",
+                diagramCount: 1,
+                files: ["worker/src/sync.rs", "worker/src/store.rs", "core/src/google.rs"],
+            },
+        ],
+    },
+    en: {
+        slug: "timetree-sync",
+        shortName: "TimeTree Sync",
+        title: "TimeTree ↔ Google Calendar — What if you edit both?",
+        subtitle:
+            "Follow one event through a Rust sync engine as it handles simultaneous edits, deletion conflicts, and values normalized by an API.",
+        emoji: "🗓️",
+        tags: ["Rust", "Cloudflare Workers", "D1", "Three-way Merge"],
+        publishedAt: "2026-12-13",
+        status: "published",
+        chapters: [
+            {
+                slug: "overview",
+                number: "Ch. 0",
+                title: "Syncing two calendars, one event pair at a time",
+                shortTitle: "Architecture",
+                summary:
+                    "How the worker fetches both calendars, matches event IDs, and applies changes about every three hours.",
+                diagramCount: 1,
+                files: ["worker/src/sync.rs", "core/src/event.rs"],
+            },
+            {
+                slug: "three-way-merge",
+                number: "Ch. 1",
+                title: "Change the title and time separately, and keep both edits",
+                shortTitle: "Three-way Merge",
+                summary: "How per-side baselines and field-by-field comparisons combine edits from both calendars.",
+                diagramCount: 1,
+                files: ["core/src/merge.rs", "core/src/event.rs"],
+            },
+            {
+                slug: "deletions-and-retries",
+                number: "Ch. 2",
+                title: "Recovering when deletion collides with an edit",
+                shortTitle: "Deletion and Retries",
+                summary: "When deletion propagates and what happens if a run stops just after a remote write.",
+                diagramCount: 1,
+                files: ["worker/src/sync.rs", "worker/src/store.rs", "core/src/google.rs"],
+            },
+        ],
+    },
+};
+
 export const BOOKS_JA: BookMeta[] = [
+    TIMETREE_BOOKS.ja,
     {
         slug: "livewallpaper",
         shortName: "LiveWallpaper",
@@ -277,6 +362,7 @@ export const BOOKS_JA: BookMeta[] = [
 ];
 
 export const BOOKS_EN: BookMeta[] = [
+    TIMETREE_BOOKS.en,
     {
         slug: "livewallpaper",
         shortName: "LiveWallpaper",

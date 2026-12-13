@@ -57,6 +57,8 @@ const XaeroNavChapterEn = lazy(() =>
     })),
 );
 
+const TimeTreeChapter = lazy(() => import("../books/timetree-sync/Chapter"));
+
 function ChapterFallback({ isJa }: { isJa: boolean }) {
     return (
         <div
@@ -75,7 +77,10 @@ export function BookChapterPage() {
     const book = bookSlug ? findBook(bookSlug, locale) : undefined;
     const chapter = bookSlug && chapterSlug ? findChapter(bookSlug, chapterSlug, locale) : undefined;
     const isValid = Boolean(
-        book && book.status === "published" && chapter && (bookSlug === "livewallpaper" || bookSlug === "xaeronav"),
+        book &&
+        book.status === "published" &&
+        chapter &&
+        (bookSlug === "livewallpaper" || bookSlug === "xaeronav" || bookSlug === "timetree-sync"),
     );
 
     useDocumentMeta(
@@ -100,6 +105,7 @@ export function BookChapterPage() {
                     ) : (
                         <LiveWallpaperChapterEn chapterSlug={chapterSlug} />
                     ))}
+                {bookSlug === "timetree-sync" && <TimeTreeChapter chapterSlug={chapterSlug} />}
                 {bookSlug === "xaeronav" &&
                     (isJa ? (
                         <XaeroNavChapterJa chapterSlug={chapterSlug} />

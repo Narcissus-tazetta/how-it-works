@@ -29,6 +29,10 @@ const XaeroNavArchitectureDiagramEn = lazy(() =>
     })),
 );
 
+const TimeTreeArchitectureMap = lazy(() =>
+    import("../books/timetree-sync/Diagrams").then((m) => ({ default: m.TimeTreeArchitectureMap })),
+);
+
 function DiagramFallback({ isJa }: { isJa: boolean }) {
     return (
         <div
@@ -177,6 +181,7 @@ export function BookOverviewPage() {
                     <Suspense fallback={<DiagramFallback isJa={isJa} />}>
                         {book.slug === "livewallpaper" &&
                             (isJa ? <SystemArchitectureDiagramJa /> : <SystemArchitectureDiagramEn />)}
+                        {book.slug === "timetree-sync" && <TimeTreeArchitectureMap />}
                         {book.slug === "xaeronav" &&
                             (isJa ? <XaeroNavArchitectureDiagramJa /> : <XaeroNavArchitectureDiagramEn />)}
                     </Suspense>
