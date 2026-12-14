@@ -24,6 +24,177 @@ export interface BookMeta {
     chapters: ChapterMeta[];
 }
 
+export const CEYRAD_BOOKS: Record<Locale, BookMeta> = {
+    ja: {
+        slug: "ceyrad",
+        shortName: "Ceyrad",
+        title: "Ceyrad — 再生していない間は何もしない Discord Rich Presence",
+        subtitle:
+            "ポーリングゼロのイベント駆動、生の Apple Event による常駐メモリ半減、拡張機能なしの YouTube Music 検知、Swift と Rust を1つの JSON ベクタで揃える設計を解き明かします。",
+        emoji: "🎧",
+        tags: ["Swift", "Rust", "Apple Events", "MediaRemote", "Discord IPC"],
+        publishedAt: "2026-12-14",
+        targetVersion: "v0.2.0+",
+        repoUrl: "https://github.com/Narcissus-tazetta/Ceyrad",
+        status: "published",
+        chapters: [
+            {
+                slug: "overview",
+                number: "第0章",
+                title: "音楽が止まっている間、監視も接続も持たない",
+                shortTitle: "全体設計図",
+                summary:
+                    "起動通知だけで目を覚まして goDormant() へ畳むライフサイクル、純粋データのメニューと状態通知、Windows の単一スレッド統合待機。",
+                diagramCount: 1,
+                files: [
+                    "Sources/Ceyrad/AppLifecycleWatcher.swift",
+                    "Sources/Ceyrad/AppDelegate.swift",
+                    "Sources/Ceyrad/MenuModel.swift",
+                    "Sources/Ceyrad/StatusLinesBuilder.swift",
+                    "windows/src/smtc/mod.rs",
+                    "windows/src/discord/pipe.rs",
+                    "windows/src/winrt.rs",
+                ],
+            },
+            {
+                slug: "apple-events-and-memory",
+                number: "第1章",
+                title: "通知に足りない再生位置と、NSAppleScript が残した 13 MB",
+                shortTitle: "通知と Apple Event",
+                summary:
+                    "分散通知の位置補完と初回バックオフ、NSAppleScript を生の Apple Event に置き換えて常駐メモリを半減させた実測、広告除外と Windows の結合文字列修復。",
+                diagramCount: 1,
+                files: [
+                    "Sources/Ceyrad/PlayerNotificationObserver.swift",
+                    "Sources/Ceyrad/MusicAppleEvents.swift",
+                    "Sources/Ceyrad/ITunesSearchClient.swift",
+                    "windows/src/core/track_metadata.rs",
+                ],
+            },
+            {
+                slug: "extensionless-youtube-music",
+                number: "第2章",
+                title: "ブラウザ拡張なしで YouTube Music だけを見分ける",
+                shortTitle: "YouTube Music 検知",
+                summary:
+                    "macOS 15.4 以降の /usr/bin/perl 経由 MediaRemote 取得、通常動画との判別、Firefox の mozlz4 展開、表記揺れ多段照合と3値カタログ解決。",
+                diagramCount: 2,
+                files: [
+                    "Sources/Ceyrad/NowPlayingAdapter.swift",
+                    "Sources/Ceyrad/YouTubeMusic.swift",
+                    "Sources/Ceyrad/FirefoxSession.swift",
+                    "Sources/Ceyrad/YouTubeMusicSearch.swift",
+                    "Sources/Ceyrad/AppDelegate+Catalog.swift",
+                    "windows/src/core/aumid.rs",
+                    "windows/src/catalog/mod.rs",
+                ],
+            },
+            {
+                slug: "discord-ipc-and-parity",
+                number: "第3章",
+                title: "Discord IPC の繋ぎ直しと、Swift・Rust を揃える共有ベクタ",
+                shortTitle: "IPC と 2言語一致",
+                summary:
+                    "Client ID 切替と一時停止時のバッジ退避、2秒天井つきデバウンスとソケット堅牢化、家族絵文字の7倍ずれを捕まえた共有テストベクタ。",
+                diagramCount: 2,
+                files: [
+                    "Sources/Ceyrad/Models.swift",
+                    "Sources/Ceyrad/ActivityBuilder.swift",
+                    "Sources/Ceyrad/DiscordRPCClient.swift",
+                    "Sources/Ceyrad/PauseHideTimer.swift",
+                    "Sources/Ceyrad/Text.swift",
+                    "windows/src/core/debouncer.rs",
+                    "spec/activity_vectors.json",
+                ],
+            },
+        ],
+    },
+    en: {
+        slug: "ceyrad",
+        shortName: "Ceyrad",
+        title: "Ceyrad — A Discord Rich Presence Client That Does Nothing Until Music Plays",
+        subtitle:
+            "Zero-polling event-driven architecture, halving resident memory with raw Apple Events, extensionless YouTube Music detection, and keeping Swift and Rust in lockstep with shared JSON test vectors.",
+        emoji: "🎧",
+        tags: ["Swift", "Rust", "Apple Events", "MediaRemote", "Discord IPC"],
+        publishedAt: "2026-12-14",
+        targetVersion: "v0.2.0+",
+        repoUrl: "https://github.com/Narcissus-tazetta/Ceyrad",
+        status: "published",
+        chapters: [
+            {
+                slug: "overview",
+                number: "Ch. 0",
+                title: "No watchers, sockets, or timers while the music is off",
+                shortTitle: "Architecture",
+                summary:
+                    "Lifecycle wakeups funneling into goDormant(), pure-data menus with explicit failure reporting, and Windows’ single-threaded overlapped wait loop.",
+                diagramCount: 1,
+                files: [
+                    "Sources/Ceyrad/AppLifecycleWatcher.swift",
+                    "Sources/Ceyrad/AppDelegate.swift",
+                    "Sources/Ceyrad/MenuModel.swift",
+                    "Sources/Ceyrad/StatusLinesBuilder.swift",
+                    "windows/src/smtc/mod.rs",
+                    "windows/src/discord/pipe.rs",
+                    "windows/src/winrt.rs",
+                ],
+            },
+            {
+                slug: "apple-events-and-memory",
+                number: "Ch. 1",
+                title: "Filling in the missing playback position — and the 13 MB NSAppleScript left behind",
+                shortTitle: "Apple Events & Memory",
+                summary:
+                    "On-demand position backfill and startup backoff, halving resident memory with raw Apple Events, filtering ads, and splitting combined Windows SMTC strings.",
+                diagramCount: 1,
+                files: [
+                    "Sources/Ceyrad/PlayerNotificationObserver.swift",
+                    "Sources/Ceyrad/MusicAppleEvents.swift",
+                    "Sources/Ceyrad/ITunesSearchClient.swift",
+                    "windows/src/core/track_metadata.rs",
+                ],
+            },
+            {
+                slug: "extensionless-youtube-music",
+                number: "Ch. 2",
+                title: "Detecting YouTube Music in the browser without an extension",
+                shortTitle: "YouTube Music Detection",
+                summary:
+                    "Reading MediaRemote via /usr/bin/perl on macOS 15.4+, separating regular videos, decoding Firefox mozlz4 sessions, multi-tier normalization, and tri-state outcomes.",
+                diagramCount: 2,
+                files: [
+                    "Sources/Ceyrad/NowPlayingAdapter.swift",
+                    "Sources/Ceyrad/YouTubeMusic.swift",
+                    "Sources/Ceyrad/FirefoxSession.swift",
+                    "Sources/Ceyrad/YouTubeMusicSearch.swift",
+                    "Sources/Ceyrad/AppDelegate+Catalog.swift",
+                    "windows/src/core/aumid.rs",
+                    "windows/src/catalog/mod.rs",
+                ],
+            },
+            {
+                slug: "discord-ipc-and-parity",
+                number: "Ch. 3",
+                title: "Discord IPC switching and shared vectors that keep Swift and Rust identical",
+                shortTitle: "IPC & Cross-OS Parity",
+                summary:
+                    "Client ID reconnections, pause badge fallbacks, ceiling-bounded debouncing and socket hardening, and the shared JSON vectors that caught a 7x emoji truncation bug.",
+                diagramCount: 2,
+                files: [
+                    "Sources/Ceyrad/Models.swift",
+                    "Sources/Ceyrad/ActivityBuilder.swift",
+                    "Sources/Ceyrad/DiscordRPCClient.swift",
+                    "Sources/Ceyrad/PauseHideTimer.swift",
+                    "Sources/Ceyrad/Text.swift",
+                    "windows/src/core/debouncer.rs",
+                    "spec/activity_vectors.json",
+                ],
+            },
+        ],
+    },
+};
+
 export const TIMETREE_BOOKS: Record<Locale, BookMeta> = {
     ja: {
         slug: "timetree-sync",
@@ -109,6 +280,7 @@ export const TIMETREE_BOOKS: Record<Locale, BookMeta> = {
 };
 
 export const BOOKS_JA: BookMeta[] = [
+    CEYRAD_BOOKS.ja,
     TIMETREE_BOOKS.ja,
     {
         slug: "livewallpaper",
@@ -362,6 +534,7 @@ export const BOOKS_JA: BookMeta[] = [
 ];
 
 export const BOOKS_EN: BookMeta[] = [
+    CEYRAD_BOOKS.en,
     TIMETREE_BOOKS.en,
     {
         slug: "livewallpaper",

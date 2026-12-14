@@ -1,9 +1,18 @@
 import { lazy, Suspense } from "react";
 import { ArrowLeft, ArrowRight, BookOpen, FileCode2, Network } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
+import ceyradIcon from "../assets/covers/ceyrad.png";
+import livewallpaperIcon from "../assets/icons/livewallpaper.png";
+import xaeronavIcon from "../assets/icons/xaeronav.png";
 import { findBook } from "../content/books";
 import { SITE_NAME, useDocumentMeta } from "../hooks/useDocumentMeta";
 import { useLocale } from "../i18n/LocaleContext";
+
+const BOOK_ICONS: Record<string, string> = {
+    ceyrad: ceyradIcon,
+    livewallpaper: livewallpaperIcon,
+    xaeronav: xaeronavIcon,
+};
 
 const SystemArchitectureDiagramJa = lazy(() =>
     import("../books/livewallpaper/diagrams/ArchitectureMap").then((m) => ({
@@ -31,6 +40,10 @@ const XaeroNavArchitectureDiagramEn = lazy(() =>
 
 const TimeTreeArchitectureMap = lazy(() =>
     import("../books/timetree-sync/Diagrams").then((m) => ({ default: m.TimeTreeArchitectureMap })),
+);
+
+const CeyradArchitectureMap = lazy(() =>
+    import("../books/ceyrad/Diagrams").then((m) => ({ default: m.CeyradArchitectureMap })),
 );
 
 function DiagramFallback({ isJa }: { isJa: boolean }) {
@@ -90,6 +103,7 @@ export function BookOverviewPage() {
 
     const totalDiagrams = book.chapters.reduce((sum, c) => sum + c.diagramCount, 0);
     const firstChapter = book.chapters[0];
+    const bookIcon = BOOK_ICONS[book.slug];
 
     return (
         <div className="pb-20">
@@ -99,9 +113,13 @@ export function BookOverviewPage() {
                     <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
                         <div className="min-w-0 flex-1">
                             <div className="flex flex-wrap items-center gap-2 text-xs">
-                                <span className="text-3xl" aria-hidden="true">
-                                    {book.emoji}
-                                </span>
+                                {bookIcon ? (
+                                    <img src={bookIcon} alt="" className="size-8 shrink-0 rounded-lg object-cover" />
+                                ) : (
+                                    <span className="text-3xl" aria-hidden="true">
+                                        {book.emoji}
+                                    </span>
+                                )}
                                 {book.targetVersion && (
                                     <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 font-bold text-indigo-700 ring-1 ring-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:ring-indigo-800">
                                         {isJa ? `対象 ${book.targetVersion}` : `Target ${book.targetVersion}`}
@@ -181,6 +199,7 @@ export function BookOverviewPage() {
                     <Suspense fallback={<DiagramFallback isJa={isJa} />}>
                         {book.slug === "livewallpaper" &&
                             (isJa ? <SystemArchitectureDiagramJa /> : <SystemArchitectureDiagramEn />)}
+                        {book.slug === "ceyrad" && <CeyradArchitectureMap />}
                         {book.slug === "timetree-sync" && <TimeTreeArchitectureMap />}
                         {book.slug === "xaeronav" &&
                             (isJa ? <XaeroNavArchitectureDiagramJa /> : <XaeroNavArchitectureDiagramEn />)}
@@ -225,9 +244,14 @@ export function BookOverviewPage() {
                                 </div>
 
                                 <div className="mt-4 flex items-center justify-between gap-2 border-t border-slate-100 pt-3 dark:border-slate-800">
-                                    <div className="flex flex-wrap items-center gap-1 text-[10.5px] text-slate-500 dark:text-slate-400">
-                                        <FileCode2 className="h-3 w-3 shrink-0 text-slate-400" aria-hidden="true" />
-                                        <span className="font-mono">{chapter.files.slice(0, 2).join(", ")}</span>
+                                    <div className="flex min-w-0 items-start gap-1.5 text-[10.5px] text-slate-500 dark:text-slate-400">
+                                        <FileCode2
+                                            className="mt-0.5 h-3 w-3 shrink-0 text-slate-400"
+                                            aria-hidden="true"
+                                        />
+                                        <span className="min-w-0 font-mono [overflow-wrap:anywhere]">
+                                            {chapter.files.slice(0, 2).join(", ")}
+                                        </span>
                                     </div>
                                     <span className="inline-flex shrink-0 items-center gap-1 text-xs font-bold text-indigo-600 dark:text-indigo-400">
                                         {isJa ? "読む" : "Read"}
