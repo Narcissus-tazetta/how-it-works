@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useState } from "react";
+import { flushSync } from "react-dom";
 
 export type Theme = "light" | "dark";
 
@@ -22,8 +23,28 @@ function readInitialTheme(): Theme {
 export function useTheme() {
     const [theme, setTheme] = useState<Theme>(readInitialTheme);
 
+    useLayoutEffect(() => {
+        const root = document.documentElement;
+        const isDark = theme === "dark";
+        if (root.classList.contains("dark") === isDark) {
+            return;
+        }
+
+        root.classList.add("theme-switching");
+        root.classList.toggle("dark", isDark);
+
+        // Keep transitions disabled until the new theme has been rendered.
+        let frame = requestAnimationFrame(() => {
+            frame = requestAnimationFrame(() => root.classList.remove("theme-switching"));
+        });
+
+        return () => {
+            cancelAnimationFrame(frame);
+            root.classList.remove("theme-switching");
+        };
+    }, [theme]);
+
     useEffect(() => {
-        document.documentElement.classList.toggle("dark", theme === "dark");
         try {
             localStorage.setItem(STORAGE_KEY, theme);
         } catch {
@@ -32,7 +53,17 @@ export function useTheme() {
     }, [theme]);
 
     const toggleTheme = useCallback(() => {
-        setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+        const updateTheme = () => setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+
+        if (!document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            updateTheme();
+            return;
+        }
+
+        document.startViewTransition(() => {
+            // React must commit the icon and theme before the browser captures the new view.
+            flushSync(updateTheme);
+        });
     }, []);
 
     return { theme, toggleTheme };
