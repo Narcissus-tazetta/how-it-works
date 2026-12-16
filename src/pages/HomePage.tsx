@@ -3,12 +3,14 @@ import { Link } from "react-router-dom";
 import ceyradCover from "../assets/covers/ceyrad.png";
 import livewallpaperCover from "../assets/covers/livewallpaper.jpg";
 import xaeronavCover from "../assets/covers/xaeronav.jpg";
+import curstyleIcon from "../assets/icons/curstyle.svg";
 import { getBooks } from "../content/books";
 import { useDocumentMeta } from "../hooks/useDocumentMeta";
 import { useLocale } from "../i18n/LocaleContext";
 
 const COVERS: Record<string, string> = {
     ceyrad: ceyradCover,
+    curstyle: curstyleIcon,
     livewallpaper: livewallpaperCover,
     xaeronav: xaeronavCover,
 };

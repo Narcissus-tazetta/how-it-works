@@ -2,6 +2,7 @@ import { lazy, Suspense } from "react";
 import { ArrowLeft, ArrowRight, BookOpen, FileCode2, Network } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import ceyradIcon from "../assets/covers/ceyrad.png";
+import curstyleIcon from "../assets/icons/curstyle.svg";
 import livewallpaperIcon from "../assets/icons/livewallpaper.png";
 import xaeronavIcon from "../assets/icons/xaeronav.png";
 import { findBook } from "../content/books";
@@ -10,6 +11,7 @@ import { useLocale } from "../i18n/LocaleContext";
 
 const BOOK_ICONS: Record<string, string> = {
     ceyrad: ceyradIcon,
+    curstyle: curstyleIcon,
     livewallpaper: livewallpaperIcon,
     xaeronav: xaeronavIcon,
 };
@@ -44,6 +46,10 @@ const TimeTreeArchitectureMap = lazy(() =>
 
 const CeyradArchitectureMap = lazy(() =>
     import("../books/ceyrad/Diagrams").then((m) => ({ default: m.CeyradArchitectureMap })),
+);
+
+const CurstyleArchitectureMap = lazy(() =>
+    import("../books/curstyle/Diagrams").then((m) => ({ default: m.CurstyleArchitectureMap })),
 );
 
 function DiagramFallback({ isJa }: { isJa: boolean }) {
@@ -199,6 +205,7 @@ export function BookOverviewPage() {
                     <Suspense fallback={<DiagramFallback isJa={isJa} />}>
                         {book.slug === "livewallpaper" &&
                             (isJa ? <SystemArchitectureDiagramJa /> : <SystemArchitectureDiagramEn />)}
+                        {book.slug === "curstyle" && <CurstyleArchitectureMap />}
                         {book.slug === "ceyrad" && <CeyradArchitectureMap />}
                         {book.slug === "timetree-sync" && <TimeTreeArchitectureMap />}
                         {book.slug === "xaeronav" &&

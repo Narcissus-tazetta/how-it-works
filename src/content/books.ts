@@ -1,3 +1,4 @@
+import { chapters as curstyleChapters } from "../books/curstyle/meta.js";
 import type { Locale } from "../i18n/LocaleContext";
 
 export interface ChapterMeta {
@@ -23,6 +24,41 @@ export interface BookMeta {
     status: "published" | "planned";
     chapters: ChapterMeta[];
 }
+
+function curstyleBook(locale: Locale): BookMeta {
+    const ja = locale === "ja";
+    const language = ja ? 0 : 1;
+    return {
+        slug: "curstyle",
+        shortName: "Curstyle",
+        title: ja
+            ? "Curstyle — macOS のカーソルを差し替えて、元に戻す仕組み"
+            : "Curstyle — How macOS Cursor Themes Apply and Restore",
+        subtitle: ja
+            ? "Windows カーソルの取り込み、適用前の試用、WindowServer への登録と読み戻し、ログイン後の再適用を図解します。"
+            : "How Windows cursor files become macOS themes, from local tryout to verified WindowServer registration and reapplication at login.",
+        emoji: "🖱️",
+        tags: ["Swift", "AppKit", "WindowServer", "Retina"],
+        publishedAt: "2026-12-16",
+        targetVersion: "a5de9c5",
+        repoUrl: "https://github.com/Narcissus-tazetta/Curstyle",
+        status: "published",
+        chapters: curstyleChapters.map(({ slug, title, shortTitle, summary, files }, index) => ({
+            slug,
+            number: ja ? `第${index}章` : `Ch. ${index}`,
+            title: title[language],
+            shortTitle: shortTitle[language],
+            summary: summary[language],
+            diagramCount: 1,
+            files,
+        })),
+    };
+}
+
+export const CURSTYLE_BOOKS: Record<Locale, BookMeta> = {
+    ja: curstyleBook("ja"),
+    en: curstyleBook("en"),
+};
 
 export const CEYRAD_BOOKS: Record<Locale, BookMeta> = {
     ja: {
@@ -280,6 +316,7 @@ export const TIMETREE_BOOKS: Record<Locale, BookMeta> = {
 };
 
 export const BOOKS_JA: BookMeta[] = [
+    CURSTYLE_BOOKS.ja,
     CEYRAD_BOOKS.ja,
     TIMETREE_BOOKS.ja,
     {
@@ -534,6 +571,7 @@ export const BOOKS_JA: BookMeta[] = [
 ];
 
 export const BOOKS_EN: BookMeta[] = [
+    CURSTYLE_BOOKS.en,
     CEYRAD_BOOKS.en,
     TIMETREE_BOOKS.en,
     {
