@@ -170,9 +170,9 @@ export function XaeroNavArchitectureDiagram() {
                 y={498}
                 w={266}
                 h={104}
-                title="Stonecutter 45-Node Builds"
+                title="Stonecutter 49-Node Builds"
                 subtitle="stonecutter.properties.toml"
-                lines={["MC 1.16.5–26.3 × 3 loaders", "Client-only contract & CI checks"]}
+                lines={["MC 1.16.5–26.4 × 3 loaders", "Client-only contract & CI checks"]}
                 tone="violet"
                 to="/books/xaeronav/rendering-and-multiloader"
             />

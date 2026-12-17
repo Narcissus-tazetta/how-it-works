@@ -14,6 +14,7 @@ export const CH03_TOC: ChapterTocItem[] = [
     { id: "three-layers", title: "Reading Beyond the Window: Layer 1 Coarse & Layer 2 Corridor" },
     { id: "soft-waypoints", title: "Subgoals Are Headings, Not Mandatory Checkpoints" },
     { id: "nether-voxel", title: "The Nether-Specific 3D Coarse Layer (4×4×4 Voxel Grid)" },
+    { id: "nether-prefetch", title: "Reading the Nether Ahead: Prefetch and Window-Edge Termination" },
     { id: "guide-routing", title: "Switching Guide and Weight by Dimension and State" },
 ];
 
@@ -124,6 +125,60 @@ double farEstimate = voxelCostToGo.ticks(x, y, z) * VOXEL_FAR_SCALE; // 1.0
                         },
                     ]}
                 />
+            </section>
+
+            <section>
+                <h2 id="nether-prefetch">Reading the Nether Ahead: Prefetch and Window-Edge Termination</h2>
+                <p>
+                    In an unexplored Nether, the estimate outside the window relies on the Xaero map, which records only
+                    a thin band around heights the player has walked, so most detours come from picking the wrong exit.
+                    In singleplayer (including a LAN host) an integrated server exists, so{" "}
+                    <CodeBadge>NetherPrefetch</CodeBadge> asks it to generate chunks toward the goal and feeds their
+                    floors into the 3D coarse layer. A multiplayer guest has no integrated server, so nothing changes
+                    there.
+                </p>
+                <ul>
+                    <li>
+                        <strong>How it asks</strong>: it holds a radius-0 ticket until a chunk reaches <code>FULL</code>
+                        , reads its floors, then releases the ticket. The square is centered 512 blocks from the player
+                        toward the goal, at most 64 chunks are in flight, and a chunk that has not arrived after 30
+                        seconds is abandoned. Released chunks are saved by the server, so the world grows by about 11 KB
+                        per chunk.
+                    </li>
+                    <li>
+                        <strong>Only the first plan waits</strong>: with the pre-generation estimate the search can
+                        choose an exit facing away from the goal. If descending the window guide to its exit shortens
+                        the horizontal distance to the goal by less than 5%, the 50 chunks nearest the exit band are
+                        generated first and the coarse layer and nav graph are rebuilt before searching (12 seconds at
+                        most).
+                    </li>
+                    <li>
+                        <strong>Stop at the window edge</strong>: while prefetching, a Nether search ends as{" "}
+                        <code>REACHED_EDGE</code> as soon as it stands on a floor in the{" "}
+                        <CodeBadge>WindowEdge</CodeBadge> band. The guide already knows the road inside the window, so
+                        solving up to the edge is enough and the next window extends it. <code>complete()</code> is
+                        false for this partial path, yet <CodeBadge>Extend</CodeBadge> treats it as an extendable
+                        ending.
+                    </li>
+                    <li>
+                        <strong>Learn residuals</strong>: keeping the raw window values (<code>ABSOLUTE</code>) as a
+                        floor carries over the inflated values of early windows whose surroundings were still
+                        ungenerated, and they keep steering to a detour exit after generation. While prefetching,{" "}
+                        <CodeBadge>LearnedFar</CodeBadge> runs in <code>RESIDUAL</code> mode, remembering the difference
+                        from the estimate, and the 3D coarse layer is scaled by 1.1 (
+                        <code>PREFETCH_VOXEL_FAR_SCALE</code>).
+                    </li>
+                </ul>
+                <Callout variant="measurement" title="Prefetch results and setting (bench values)">
+                    <p>
+                        In <code>RandomSweepBenchTest</code> (4 kinds, 48 routes), putting terrain into the coarse layer
+                        cut the worst ratio to true cost from about 1.2 to under 1.1. A 1.15 scale pushed one route past
+                        1.1, and raising the scale without learning residuals did not change the chosen exit. The{" "}
+                        <code>netherPrefetchEnabled</code> setting is on by default; turning it off estimates from the
+                        map and loaded chunks only. Generated chunks are saved to the world: about 45 MB at first in
+                        unexplored Nether, and about 45 MB more per 1,000 blocks travelled.
+                    </p>
+                </Callout>
             </section>
 
             <section>

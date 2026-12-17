@@ -191,7 +191,7 @@ private static final long NETWORK_TTL_MILLIS       = 60_000L; // Station/route c
                         Chapter 6 (Rendering, Xaero Health Monitoring &amp; Stonecutter Multiloader Builds)
                     </Link>
                     , we examine how computed routes safely reach four visual outputs and how the build pipeline
-                    protects 45 target jars from a single source tree.
+                    protects 49 target jars from a single source tree.
                 </p>
             </section>
         </BookLayout>

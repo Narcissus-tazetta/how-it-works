@@ -107,8 +107,8 @@ export function StonecutterMatrixDiagram() {
         <DiagramCard
             id="fig-6-2"
             number="Fig. 6-2"
-            title="Stonecutter Architecture: 45 Targets from a Single Source Tree"
-            caption="Version directives (//?) are kept out of the pathfinding/ core, while automated distribution checks validate Fabric, Forge, and NeoForge jars from MC 1.16.5 (Java 8) to 26.3."
+            title="Stonecutter Architecture: 49 Targets from a Single Source Tree"
+            caption="Version directives (//?) are kept out of the pathfinding/ core, while automated distribution checks validate Fabric, Forge, and NeoForge jars from MC 1.16.5 (Java 8) to 26.4."
             viewBox="0 0 920 284"
             minWidth={640}
         >
@@ -120,7 +120,7 @@ export function StonecutterMatrixDiagram() {
                 w={236}
                 h={168}
                 title="Single Shared Source Tree"
-                subtitle="242 Java files"
+                subtitle="244 Java files"
                 lines={[
                     "No //? inside pathfinding/",
                     "(isolates pure algorithm layer)",
@@ -138,9 +138,9 @@ export function StonecutterMatrixDiagram() {
                 w={264}
                 h={102}
                 title="Stonecutter Preprocessing"
-                subtitle="MC 1.16.5–26.3 × 3 Loaders"
+                subtitle="MC 1.16.5–26.4 × 3 Loaders"
                 lines={[
-                    "Expands 45 nodes from 1 source",
+                    "Expands 49 nodes from 1 source",
                     "Generates per-loader metadata",
                     "and Mixin configs automatically",
                 ]}
@@ -168,7 +168,7 @@ export function StonecutterMatrixDiagram() {
                 w={274}
                 h={224}
                 title="verifyDistribution & CI Matrix"
-                subtitle="Checks all 45 jars before release"
+                subtitle="Checks all 49 jars before release"
                 lines={[
                     "• Loader-specific metadata only",
                     "• MixinConfigs in Forge manifest",

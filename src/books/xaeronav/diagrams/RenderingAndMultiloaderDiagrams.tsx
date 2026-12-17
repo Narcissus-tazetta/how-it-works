@@ -107,8 +107,8 @@ export function StonecutterMatrixDiagram() {
         <DiagramCard
             id="fig-6-2"
             number="図 6-2"
-            title="1 つのソースツリーから 45 ターゲットを生成する Stonecutter 設計"
-            caption="pathfinding/ コアにはバージョン分岐（//?）を極力入れず、MC 1.16.5 (Java 8) から 26.3 までの Fabric / Forge / NeoForge 配布 jar を自動検証します。"
+            title="1 つのソースツリーから 49 ターゲットを生成する Stonecutter 設計"
+            caption="pathfinding/ コアにはバージョン分岐（//?）を極力入れず、MC 1.16.5 (Java 8) から 26.4 までの Fabric / Forge / NeoForge 配布 jar を自動検証します。"
             viewBox="0 0 920 284"
             minWidth={640}
         >
@@ -120,7 +120,7 @@ export function StonecutterMatrixDiagram() {
                 w={236}
                 h={168}
                 title="単一の共有ソースツリー"
-                subtitle="242 Java ファイル"
+                subtitle="244 Java ファイル"
                 lines={[
                     "pathfinding/ には原則 //? なし",
                     "（純粋なアルゴリズム層を隔離）",
@@ -138,9 +138,9 @@ export function StonecutterMatrixDiagram() {
                 w={264}
                 h={102}
                 title="Stonecutter プリプロセス"
-                subtitle="MC 1.16.5〜26.3 × 3 ローダー"
+                subtitle="MC 1.16.5〜26.4 × 3 ローダー"
                 lines={[
-                    "計 45 ノードを1ソースから展開",
+                    "計 49 ノードを1ソースから展開",
                     "Fabric / Forge / NeoForge それぞれの",
                     "metadata と Mixin 一覧を生成",
                 ]}
@@ -168,7 +168,7 @@ export function StonecutterMatrixDiagram() {
                 w={274}
                 h={224}
                 title="verifyDistribution & CI Matrix"
-                subtitle="公開前に全 45 jar の契約を検査"
+                subtitle="公開前に全 49 jar の契約を検査"
                 lines={[
                     "• 各ローダー専用 metadata のみ同梱",
                     "• Forge manifest に MixinConfigs",

@@ -8,7 +8,7 @@ import { RenderingOutputsDiagram, StonecutterMatrixDiagram } from "../diagrams/R
 export const CH06_TOC: ChapterTocItem[] = [
     { id: "rendering-outputs", title: "Rendering Four Outputs from Immutable Snapshots" },
     { id: "xaero-hook-health", title: "Catching Silent Mixin Failures with XaeroHookHealth" },
-    { id: "stonecutter", title: "Generating 45 Nodes from One Source Tree with Stonecutter" },
+    { id: "stonecutter", title: "Generating 49 Nodes from One Source Tree with Stonecutter" },
     { id: "distribution-contracts", title: "Client-Only Contracts & Automated Jar Verification" },
 ];
 
@@ -89,14 +89,26 @@ public static void onClientTick() {
             </section>
 
             <section>
-                <h2 id="stonecutter">Generating 45 Nodes from One Source Tree with Stonecutter</h2>
+                <h2 id="stonecutter">Generating 49 Nodes from One Source Tree with Stonecutter</h2>
                 <p>
-                    XaeroNav builds <strong>45 target nodes</strong> spanning Minecraft{" "}
-                    <strong>1.16.5 (Java 8) through 26.3</strong> across Fabric, Forge, and NeoForge from a single
+                    XaeroNav builds <strong>49 target nodes</strong> spanning Minecraft{" "}
+                    <strong>1.16.5 (Java 8) through 26.4</strong> across Fabric, Forge, and NeoForge from a single
                     shared source tree using Stonecutter.
                 </p>
 
                 <StonecutterMatrixDiagram />
+
+                <Callout variant="note" title="How 26.4 and NeoForge Were Added">
+                    <p>
+                        26.4 has two nodes, Fabric and Forge; NeoForge waits for a stable release. NeoForge nodes exist
+                        for 26.3 and 1.20.2. On NeoForge 26.3, ASM 9.11 exceeds its compute limit recomputing frames for
+                        the whole <CodeBadge>GuiMap</CodeBadge>, so a dedicated ClassProcessor injects the calls while
+                        keeping the existing frames. 1.20.2 lacks the Gradle Module Metadata that ModDevGradle requires,
+                        so it uses its own build script. Rendering on 26.4 uses{" "}
+                        <code>RenderPassLayouts.COLOR_DEPTH</code>, and occluded paths are drawn with a non-OIT pipeline
+                        that does not write depth.
+                    </p>
+                </Callout>
 
                 <Callout variant="note" title="Rule: No Version Directives (//?) Inside pathfinding/">
                     <p>
@@ -123,7 +135,7 @@ public static void onClientTick() {
 
                 <Callout
                     variant="measurement"
-                    title="verifyDistribution: Automated Checks on All 45 Jars Before Release"
+                    title="verifyDistribution: Automated Checks on All 49 Jars Before Release"
                 >
                     <p>
                         Before publishing, the release workflow runs <CodeBadge>verifyDistribution</CodeBadge> on every

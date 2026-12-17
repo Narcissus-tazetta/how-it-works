@@ -98,8 +98,8 @@ export function Ch00Overview() {
                             detail: "Searches take hundreds of milliseconds and must run off the main thread, yet chunks and Xaero maps can only be read on the client thread. XaeroNav needs live stitching, off-path merging, and stuck escalation. (→ Ch. 4)",
                         },
                         {
-                            title: "6. Elytra, rail, vehicles, and 45 build targets",
-                            detail: "Gliding switches to a 6-block 3D air search (or a sky beacon + HUD arrow under open sky), while Happy Ghasts, minecarts, and MTR/Create trains integrate into the same flow. Underneath, Stonecutter builds 45 targets across MC 1.16.5–26.3 × Fabric/Forge/NeoForge from one codebase. (→ Ch. 5–6)",
+                            title: "6. Elytra, rail, vehicles, and 49 build targets",
+                            detail: "Gliding switches to a 6-block 3D air search (or a sky beacon + HUD arrow under open sky), while Happy Ghasts, minecarts, and MTR/Create trains integrate into the same flow. Underneath, Stonecutter builds 49 targets across MC 1.16.5–26.4 × Fabric/Forge/NeoForge from one codebase. (→ Ch. 5–6)",
                         },
                     ]}
                 />
@@ -108,7 +108,7 @@ export function Ch00Overview() {
             <section>
                 <h2 id="architecture-map">Overall Architecture Map (Click Any Box to Jump)</h2>
                 <p>
-                    Here is the blueprint organizing 242 Java files into six functional areas. The identifiers inside
+                    Here is the blueprint organizing 244 Java files into six functional areas. The identifiers inside
                     each box are the actual class and package names in the codebase.
                 </p>
 

@@ -8,7 +8,7 @@ import { RenderingOutputsDiagram, StonecutterMatrixDiagram } from "../diagrams/R
 export const CH06_TOC: ChapterTocItem[] = [
     { id: "rendering-outputs", title: "不変スナップショットから 4 つの画面へ描く" },
     { id: "xaero-hook-health", title: "「Mixin は通ったのに線が描かれない」を検出する XaeroHookHealth" },
-    { id: "stonecutter", title: "1 つのソースツリーから 45 ノードを生成する Stonecutter" },
+    { id: "stonecutter", title: "1 つのソースツリーから 49 ノードを生成する Stonecutter" },
     { id: "distribution-contracts", title: "Client-only 契約と配布 jar の自動検査" },
 ];
 
@@ -89,15 +89,27 @@ public static void onClientTick() {
             </section>
 
             <section>
-                <h2 id="stonecutter">1 つのソースツリーから 45 ノードを生成する Stonecutter</h2>
+                <h2 id="stonecutter">1 つのソースツリーから 49 ノードを生成する Stonecutter</h2>
                 <p>
-                    XaeroNav は Minecraft <strong>1.16.5（Java 8）から 26.3</strong> まで、Fabric・Forge・NeoForge の 3
+                    XaeroNav は Minecraft <strong>1.16.5（Java 8）から 26.4</strong> まで、Fabric・Forge・NeoForge の 3
                     ローダーにまたがる
-                    <strong>45 ターゲットノード</strong>を、たった 1 つの共有ソースツリーから Stonecutter
+                    <strong>49 ターゲットノード</strong>を、たった 1 つの共有ソースツリーから Stonecutter
                     でビルドしています。
                 </p>
 
                 <StonecutterMatrixDiagram />
+
+                <Callout variant="note" title="26.4 と NeoForge の足し方">
+                    <p>
+                        26.4 は Fabric と Forge の 2 ノードで、NeoForge は安定版が出るまで足していません。26.3 と 1.20.2
+                        の NeoForge は後から加わりました。NeoForge 26.3 は ASM 9.11 が <CodeBadge>GuiMap</CodeBadge>{" "}
+                        全体のフレーム再計算で演算上限を超えるため、専用の ClassProcessor
+                        が既存のフレームを保ったまま呼び出しを差し込みます。 1.20.2 は ModDevGradle が要求する Gradle
+                        Module Metadata が無く、専用のビルドスクリプトを使います。 26.4 の描画は{" "}
+                        <code>RenderPassLayouts.COLOR_DEPTH</code> を使い、遮蔽された経路は深度を書かない非 OIT
+                        のパイプラインで描きます。
+                    </p>
+                </Callout>
 
                 <Callout variant="note" title="pathfinding/ にバージョン分岐（//?）を書かないルール">
                     <p>
@@ -124,7 +136,7 @@ public static void onClientTick() {
                     外側のエントリポイントが専用サーバーで読まれてもクライアントクラスを早期ロードしない二段構えの構造を守っています。
                 </p>
 
-                <Callout variant="measurement" title="リリース前に 45 jar すべてを機械検査する verifyDistribution">
+                <Callout variant="measurement" title="リリース前に 49 jar すべてを機械検査する verifyDistribution">
                     <p>
                         リリースワークフローはノードごとに <CodeBadge>verifyDistribution</CodeBadge> を走らせ、
                         各ローダー専用のメタデータだけが同梱されているか、Forge の manifest に{" "}

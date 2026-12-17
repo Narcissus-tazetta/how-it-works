@@ -450,7 +450,7 @@ export const BOOKS_JA: BookMeta[] = [
         shortName: "XaeroNav",
         title: "XaeroNav 完全解剖 — Minecraft 長距離経路探索の多層設計",
         subtitle:
-            "歩ける・掘れる・橋を架けられる・飛べる（エリトラ/ハッピーガスト）・電車に乗れるを「時間（tick）」で統一し、詳細 A*・航法グラフ・3D 粗層・非同期状態機械・45 ターゲットの Stonecutter 配布までを全7章・17枚の図解で解き明かします。",
+            "歩ける・掘れる・橋を架けられる・飛べる（エリトラ/ハッピーガスト）・電車に乗れるを「時間（tick）」で統一し、詳細 A*・航法グラフ・3D 粗層・非同期状態機械・49 ターゲットの Stonecutter 配布までを全7章・17枚の図解で解き明かします。",
         emoji: "🧭",
         tags: ["Java", "Minecraft", "A*", "Navigation Graph", "Voxel", "Stonecutter"],
         publishedAt: "2026-12-11",
@@ -464,7 +464,7 @@ export const BOOKS_JA: BookMeta[] = [
                 title: "全体設計図: 5つの探索層と1本のルートが画面に届くまで",
                 shortTitle: "全体設計図",
                 summary:
-                    "描画距離の外と中を繋ぐ多層アーキテクチャ、242ファイルの役割分担、徒歩・ネザー・空中・鉄道の4ルートを一望します。",
+                    "描画距離の外と中を繋ぐ多層アーキテクチャ、244ファイルの役割分担、徒歩・ネザー・空中・鉄道の4ルートを一望します。",
                 diagramCount: 2,
                 files: ["PathfindingState.java", "AStarPathfinder.java", "WindowField.java"],
             },
@@ -506,7 +506,7 @@ export const BOOKS_JA: BookMeta[] = [
                 title: "描画距離の外を読む: 層1 粗いルート・層2 廊下・ネザー 3D 粗層",
                 shortTitle: "粗い層とネザー 3D 粗層",
                 summary:
-                    "層1粗ルートと層2廊下、現世窓外の地表逆向き Dijkstra（SurfaceCostToGo）、ネザー専用 4×4×4 ボクセル格子と次元別ガイド切替。",
+                    "層1粗ルートと層2廊下、現世窓外の地表逆向き Dijkstra（SurfaceCostToGo）、ネザー専用 4×4×4 ボクセル格子、ネザーの先行生成と窓の縁での打ち切り、次元別ガイド切替。",
                 diagramCount: 3,
                 files: [
                     "CoarseRouter.java",
@@ -514,6 +514,8 @@ export const BOOKS_JA: BookMeta[] = [
                     "SurfaceCostToGo.java",
                     "VoxelTerrain.java",
                     "VoxelCostToGo.java",
+                    "NetherPrefetch.java",
+                    "WindowEdge.java",
                 ],
             },
             {
@@ -554,10 +556,10 @@ export const BOOKS_JA: BookMeta[] = [
             {
                 slug: "rendering-and-multiloader",
                 number: "第6章",
-                title: "ワールド・Xaero 地図・Diorama 描画と Stonecutter 45ノード配布",
+                title: "ワールド・Xaero 地図・Diorama 描画と Stonecutter 49ノード配布",
                 shortTitle: "描画とマルチローダー",
                 summary:
-                    "NavigationView と MapPathOverlay.Snapshot からの4出力、XaeroHookHealth の40tick監視、MC 1.16.5〜26.3 × 3ローダーの45ノード検証配布。",
+                    "NavigationView と MapPathOverlay.Snapshot からの4出力、XaeroHookHealth の40tick監視、MC 1.16.5〜26.4 × 3ローダーの49ノード検証配布。",
                 diagramCount: 2,
                 files: [
                     "PathRenderer.java",
@@ -706,7 +708,7 @@ export const BOOKS_EN: BookMeta[] = [
         shortName: "XaeroNav",
         title: "XaeroNav Deep Dive — Multi-Layer Long-Distance Pathfinding in Minecraft",
         subtitle:
-            "Unifying walking, digging, bridging, flying (Elytra & Happy Ghast), and riding trains under a single currency — time in ticks. Across 7 chapters and 17 diagrams, explore detailed A*, navigation graphs, 3D coarse voxel routing, async streaming state machines, and 45-target Stonecutter builds.",
+            "Unifying walking, digging, bridging, flying (Elytra & Happy Ghast), and riding trains under a single currency — time in ticks. Across 7 chapters and 17 diagrams, explore detailed A*, navigation graphs, 3D coarse voxel routing, async streaming state machines, and 49-target Stonecutter builds.",
         emoji: "🧭",
         tags: ["Java", "Minecraft", "A*", "Navigation Graph", "Voxel", "Stonecutter"],
         publishedAt: "2026-12-11",
@@ -720,7 +722,7 @@ export const BOOKS_EN: BookMeta[] = [
                 title: "System Blueprint: 5 Planning Layers & How a Route Reaches the Screen",
                 shortTitle: "System Blueprint",
                 summary:
-                    "An overview of the multi-layer architecture bridging loaded and unloaded chunks, how 242 files divide responsibilities, and the 4 routing modes.",
+                    "An overview of the multi-layer architecture bridging loaded and unloaded chunks, how 244 files divide responsibilities, and the 4 routing modes.",
                 diagramCount: 2,
                 files: ["PathfindingState.java", "AStarPathfinder.java", "WindowField.java"],
             },
@@ -762,7 +764,7 @@ export const BOOKS_EN: BookMeta[] = [
                 title: "Beyond Render Distance: Coarse Routing, Corridors & Nether 3D Voxels",
                 shortTitle: "Coarse & 3D Voxels",
                 summary:
-                    "Layer-1 coarse routes and Layer-2 corridors, Overworld reverse surface Dijkstra (SurfaceCostToGo), Nether 4x4x4 voxel grids, and per-dimension guide selection.",
+                    "Layer-1 coarse routes and Layer-2 corridors, Overworld reverse surface Dijkstra (SurfaceCostToGo), Nether 4x4x4 voxel grids, Nether prefetch with window-edge termination, and per-dimension guide selection.",
                 diagramCount: 3,
                 files: [
                     "CoarseRouter.java",
@@ -770,6 +772,8 @@ export const BOOKS_EN: BookMeta[] = [
                     "SurfaceCostToGo.java",
                     "VoxelTerrain.java",
                     "VoxelCostToGo.java",
+                    "NetherPrefetch.java",
+                    "WindowEdge.java",
                 ],
             },
             {
@@ -810,10 +814,10 @@ export const BOOKS_EN: BookMeta[] = [
             {
                 slug: "rendering-and-multiloader",
                 number: "Ch. 6",
-                title: "World, Xaero Map & Diorama Rendering + 45-Node Stonecutter Distribution",
+                title: "World, Xaero Map & Diorama Rendering + 49-Node Stonecutter Distribution",
                 shortTitle: "Rendering & Multiloader",
                 summary:
-                    "4 visual outputs from NavigationView & MapPathOverlay.Snapshot, 40-tick XaeroHookHealth monitoring, and verified 45-target builds across MC 1.16.5–26.3.",
+                    "4 visual outputs from NavigationView & MapPathOverlay.Snapshot, 40-tick XaeroHookHealth monitoring, and verified 49-target builds across MC 1.16.5–26.4.",
                 diagramCount: 2,
                 files: [
                     "PathRenderer.java",
