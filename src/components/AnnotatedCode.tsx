@@ -61,11 +61,11 @@ export function AnnotatedCode({
                     </div>
                     <ul className="m-0 list-none space-y-2 p-0 text-xs leading-relaxed text-slate-300">
                         {annotations.map((item) => (
-                            <li key={item.label} className="flex items-start gap-2">
+                            <li key={item.label} className="flex flex-col items-start gap-1 sm:flex-row sm:gap-2">
                                 <span className="mt-0.5 shrink-0 rounded bg-indigo-500/20 px-1.5 py-0.5 font-mono text-[11px] font-bold text-indigo-300">
                                     {item.label}
                                 </span>
-                                <span>{item.text}</span>
+                                <span className="min-w-0">{item.text}</span>
                             </li>
                         ))}
                     </ul>
