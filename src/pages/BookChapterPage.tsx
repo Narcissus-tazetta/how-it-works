@@ -61,6 +61,7 @@ const TimeTreeChapter = lazy(() => import("../books/timetree-sync/Chapter"));
 const CeyradChapter = lazy(() => import("../books/ceyrad/Chapter"));
 
 const CurstyleChapter = lazy(() => import("../books/curstyle/Chapter"));
+const AiForDiscordChapter = lazy(() => import("../books/ai-for-discord/Chapter"));
 
 function ChapterFallback({ isJa }: { isJa: boolean }) {
     return (
@@ -87,7 +88,8 @@ export function BookChapterPage() {
             bookSlug === "xaeronav" ||
             bookSlug === "timetree-sync" ||
             bookSlug === "ceyrad" ||
-            bookSlug === "curstyle"),
+            bookSlug === "curstyle" ||
+            bookSlug === "ai-for-discord"),
     );
 
     useDocumentMeta(
@@ -112,6 +114,7 @@ export function BookChapterPage() {
                     ) : (
                         <LiveWallpaperChapterEn chapterSlug={chapterSlug} />
                     ))}
+                {bookSlug === "ai-for-discord" && <AiForDiscordChapter chapterSlug={chapterSlug} />}
                 {bookSlug === "curstyle" && <CurstyleChapter chapterSlug={chapterSlug} />}
                 {bookSlug === "ceyrad" && <CeyradChapter chapterSlug={chapterSlug} />}
                 {bookSlug === "timetree-sync" && <TimeTreeChapter chapterSlug={chapterSlug} />}

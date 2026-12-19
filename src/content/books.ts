@@ -1,3 +1,4 @@
+import { chapters as aiForDiscordChapters } from "../books/ai-for-discord/meta.js";
 import { chapters as curstyleChapters } from "../books/curstyle/meta.js";
 import type { Locale } from "../i18n/LocaleContext";
 
@@ -24,6 +25,41 @@ export interface BookMeta {
     status: "published" | "planned";
     chapters: ChapterMeta[];
 }
+
+function aiForDiscordBook(locale: Locale): BookMeta {
+    const ja = locale === "ja";
+    const language = ja ? 0 : 1;
+    return {
+        slug: "ai-for-discord",
+        shortName: "AI for Discord",
+        title: ja
+            ? "AI for Discord — 予算・思考量・表画像化まで制御する個人向けマルチ LLM Bot"
+            : "AI for Discord — A Personal Multi-LLM Bot With Budget Ledger, Auto Routing, and Table PNGs",
+        subtitle: ja
+            ? "2つの Durable Object の役割分担、判定モデルによる Auto ルーティング、事前予約と後追い精算、Workers 上での表 PNG レンダリングまでを図解します。"
+            : "How two Durable Objects handle 3-second Discord ACKs, difficulty-and-budget Auto routing, deferred cost settlement, and Resvg WASM table images.",
+        emoji: "🤖",
+        tags: ["TypeScript", "Cloudflare Workers", "Durable Objects", "Vercel AI Gateway", "Resvg WASM"],
+        publishedAt: "2026-12-19",
+        targetVersion: "a7a6c41",
+        repoUrl: "https://github.com/Narcissus-tazetta/AI-for-Discord",
+        status: "published",
+        chapters: aiForDiscordChapters.map(({ slug, title, shortTitle, summary, files }, index) => ({
+            slug,
+            number: ja ? `第${index}章` : `Ch. ${index}`,
+            title: title[language],
+            shortTitle: shortTitle[language],
+            summary: summary[language],
+            diagramCount: 1,
+            files,
+        })),
+    };
+}
+
+export const AI_FOR_DISCORD_BOOKS: Record<Locale, BookMeta> = {
+    ja: aiForDiscordBook("ja"),
+    en: aiForDiscordBook("en"),
+};
 
 function curstyleBook(locale: Locale): BookMeta {
     const ja = locale === "ja";
@@ -316,6 +352,7 @@ export const TIMETREE_BOOKS: Record<Locale, BookMeta> = {
 };
 
 export const BOOKS_JA: BookMeta[] = [
+    AI_FOR_DISCORD_BOOKS.ja,
     CURSTYLE_BOOKS.ja,
     CEYRAD_BOOKS.ja,
     TIMETREE_BOOKS.ja,
@@ -573,6 +610,7 @@ export const BOOKS_JA: BookMeta[] = [
 ];
 
 export const BOOKS_EN: BookMeta[] = [
+    AI_FOR_DISCORD_BOOKS.en,
     CURSTYLE_BOOKS.en,
     CEYRAD_BOOKS.en,
     TIMETREE_BOOKS.en,

@@ -52,6 +52,10 @@ const CurstyleArchitectureMap = lazy(() =>
     import("../books/curstyle/Diagrams").then((m) => ({ default: m.CurstyleArchitectureMap })),
 );
 
+const AiForDiscordArchitectureMap = lazy(() =>
+    import("../books/ai-for-discord/Diagrams").then((m) => ({ default: m.AiForDiscordArchitectureMap })),
+);
+
 function DiagramFallback({ isJa }: { isJa: boolean }) {
     return (
         <div
@@ -205,6 +209,7 @@ export function BookOverviewPage() {
                     <Suspense fallback={<DiagramFallback isJa={isJa} />}>
                         {book.slug === "livewallpaper" &&
                             (isJa ? <SystemArchitectureDiagramJa /> : <SystemArchitectureDiagramEn />)}
+                        {book.slug === "ai-for-discord" && <AiForDiscordArchitectureMap />}
                         {book.slug === "curstyle" && <CurstyleArchitectureMap />}
                         {book.slug === "ceyrad" && <CeyradArchitectureMap />}
                         {book.slug === "timetree-sync" && <TimeTreeArchitectureMap />}
